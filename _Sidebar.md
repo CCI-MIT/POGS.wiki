@@ -6,7 +6,7 @@
 * **Architecture**
    * [[Overview|XCoLab Architecture]]
 * **Guides**
-
+   * [[Writing and running tests]]
 * **Contributing**
    * [[Code Style]]
    * [[Git Workflow]]
