@@ -8,7 +8,7 @@ You can download IntelliJ [here](https://www.jetbrains.com/idea/).
 
 The repository contains a `.idea` directory with IntelliJ project files, so you should be able to directly open the repository root. This may take a few minutes the first time as indexes are being built.
 
-Before your first build, you will need to run a full maven build to generate the models from the database. You can do that from the command line by running `./mvnw package` from the root directory of the repository.
+Before your first build, you will need to run a full maven build to generate the models from the database. You can do that from the command line by running `mvn clean compile package install` from the root directory of the repository.
 
 # Starting POGS
 
