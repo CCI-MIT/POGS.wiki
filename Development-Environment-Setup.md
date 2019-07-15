@@ -53,12 +53,11 @@ If you are running Linux or Mac, make sure that you can connect to the database 
      ```
 3. Open file application-database-config.yml
 Adjust the username and password to the ones you configured during the mysql database installation
- 
-```
-  username: DB_USERNAME_HERE
-  password: DB_PASSWORD_HERE
-```
 
+    ```
+    username: DB_USERNAME_HERE
+    password: DB_PASSWORD_HERE 
+    ```
 4. Compile the sources. This will also build the database schema. From the project root directory, run:
     ```
     mvn clean compile package install 
