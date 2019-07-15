@@ -4,7 +4,7 @@
    * [[Windows Setup|Development Environment Setup Windows]]
    * [[Working with IntelliJ IDEA]]
 * **Architecture**
-   * [[Overview|XCoLab Architecture]]
+   * [[Overview|POGS Architecture]]
 * **Guides**
    * [[Writing and running tests]]
 * **Contributing**
