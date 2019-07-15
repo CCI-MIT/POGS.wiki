@@ -1,0 +1,1 @@
+Sessions identify the individual studies conducted. There can be multiple studies on the same task and research group and each such study will be called a Session. 
