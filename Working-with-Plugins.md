@@ -2,6 +2,5 @@ Plugins are the center piece of a study. They define the activity that is to be 
 
 # POGS Plugin
 
-Prometheus is an open source monitoring and alerting system that directly scrapes metrics from agents running on the target hosts and stores the collected samples centrally on its server.
 
 ## Configuration
