@@ -9,5 +9,6 @@
 * **Guides**
    * [[Working with Sessions]]
    * [[Working with Plugins]]
+   * [[Working with Tasks]]
    * [[Writing and running tests]]
 
