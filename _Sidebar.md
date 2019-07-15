@@ -6,4 +6,7 @@
 * **Architecture**
    * [[Overview|POGS Architecture]]
 * **Guides**
+   * [[Working with Sessions]]
+   * [[Working with Plugins]]
    * [[Writing and running tests]]
+
