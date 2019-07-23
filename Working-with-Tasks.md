@@ -1,1 +1,3 @@
-Intro goes here
+TaskPlugins themselves cannot be used in studies. An instance of the plugin must be created, called a task. Here you can allow users to configure the new instance of the task plugin. Further details regarding the functionality of the task page can be found here [Task section of User Manual](https://github.com/CCI-MIT/POGS/wiki/Pogs-User-Manual#task).
+
+The HTML for the Task section can be found under `src/templates/task/task-*.html`. The relevant REST endpoints are under the package `edu.mit.cci.pogs.view.task`.
