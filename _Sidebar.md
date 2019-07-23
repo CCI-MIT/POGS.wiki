@@ -9,6 +9,5 @@
 * **Guides**
    * [[Working with Runners]]
    * [[Working with Plugins]]
-   * [[Working with Tasks]]
    * [[Writing and running tests]]
 
