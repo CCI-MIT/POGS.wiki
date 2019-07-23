@@ -6,9 +6,20 @@ During the creation of a TaskPlugin configuration, you can specify three type of
 * Script to run after work -> edu.mit.cci.pogs.runner.TaskAfterWorkRunner
 * Script to score ->  edu.mit.cci.pogs.runner.ScoringRunner
 
-## TaskBeforeWorkRunner
+## TaskBeforeWorkRunner and TaskAfterWorkRunner
 
-## TaskAfterWorkRunner
+These are two seperate classes but perform similar functions. The runnable gets a list of completed or yet to begin tasks, then checks of them have a script assigned to them, and then executes it
+
+```java
+for (CompletedTask ct : taskWrapper.getCompletedTasks()) {
+    if (taskConfiguration.getAfterWorkScriptId() == null) {
+        this.runScript(this.taskPlugin.getTaskAfterWorkJsContent(), ct);
+    } else {
+        ExecutableScript es = executableScriptDao.get(taskConfiguration.getAfterWorkScriptId());
+        this.runScript(es.getScriptContent(), ct);
+    }
+}
+```
 
 ## ScoringRunner
 
