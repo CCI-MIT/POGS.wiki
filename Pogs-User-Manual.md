@@ -89,7 +89,7 @@ To save or create just click on the blue button. Or hit cancel to undo any unsav
 ## Task Plugin Configuration<a id="taskPluginConfig"></a>
 All tasks in the POGS system will have a task plugin associated with them. All the plugins can be seen by clicking on the admin menu **Task plugin**.
 
-![Admin menu](images/adminMenu.png)
+![Admin menu](images/adminMenu2.png)
 
 There are several types of plugins. Ideially the researcher already created the list of tasks he wants to run beforehand. So this is the step to create a configuration that will reflect what you want from a task using the desired plugin.
 
