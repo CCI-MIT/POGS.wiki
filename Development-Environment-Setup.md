@@ -45,7 +45,7 @@ If you are running Linux or Mac, make sure that you can connect to the database 
 
 # Setup for Development #
 
-1. Clone the XCoLab GitHub repository: https://github.com/CCI-MIT/POGS.
+1. Clone the POGS GitHub repository: https://github.com/CCI-MIT/POGS.
 
 2. Create a database in mySQL:
     ```sh
