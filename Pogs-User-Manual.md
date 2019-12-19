@@ -57,9 +57,9 @@ Page number         | Page           | Description     |
 2 | Task Primer   | If set in sequential mode and if set to true, the system displays a primer page for information regarding the task like an image or a set of words to be memorized   |
 3 | Task work   | This is the actual task work page that the subjects will work and interact with each other.|
 
+-----
 
-
-#Tutorial:
+# Tutorial:
 This tutorial will guide the researcher to create a working study with a session. 
 ## Create researh group
 The first step after [login](http://baphomet2.mit.edu/login) is to either create a research group or assing one to the current user.
