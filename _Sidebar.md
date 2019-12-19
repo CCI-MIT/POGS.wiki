@@ -7,7 +7,7 @@
 * **Architecture**
    * [[Overview|POGS Architecture]]
 * **Guides**
-   * [[Working with Runners]]
+   * [[Working with Plugins]]
    * [[Working with Executable Scripts]]
    * [[Writing and running tests]]
 
