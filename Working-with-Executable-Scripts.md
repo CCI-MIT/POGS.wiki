@@ -1,5 +1,6 @@
 The Javascript defined for TaskPlugins is run on the server using [Rhino Engine by Mozilla](https://developer.mozilla.org/en-US/docs/Mozilla/Projects/Rhino) and results are returned to the browser. This happens in the runners defined in the package `edu.mit.cci.pogs.runner`. The JavaScript Engine is defined in the `edu.mit.cci.pogs.runner.AbstractJavascriptRunner` class.
 
+
 During the creation of a TaskPlugin configuration, you can specify three type of scripts to run: Script to run before work, Script to run after work and Script to score. Each of these scripts run in a separate runner on the backend. The mapping is as follows:
 
 * Script to run before work -> edu.mit.cci.pogs.runner.TaskBeforeWorkRunner
