@@ -51,7 +51,7 @@ The tasks also have a sequence of pages, that the subjects are automatically gui
 If the session was set to allow tasks to be run in parallel the **tasks will only have the work stage**.
 
 
-Page number         | Page           | Description     |
+Page number         | Page             | Description     |
 --------------------|------------------|------------------|
 1 | Task Intro   | If set in sequential mode and if set to true, the system displays the intro information.   |
 2 | Task Primer   | If set in sequential mode and if set to true, the system displays a primer page for information regarding the task like an image or a set of words to be memorized   |
