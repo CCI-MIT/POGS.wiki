@@ -1,11 +1,17 @@
-#Pogs user manual
-Welcome to the POGS user manual. The purpose of this document is to give a broad overview of the system inner works, and provide a basic tutorial on how to create a study from beginning to end.
+#POGS User Manual
+This is the user manual for the Platform for Online Group Studies (POGS). The purpose of this document is to give a broad overview of the system inner works, and provide a basic tutorial on how to create a study from beginning to end.
 
-## System overview
-The POGS system is structured in a way that helps it achieve the execution of a set of online tasks by groups of individuals, that can interact and contact each other with several different configurations.
-It all starts with the study.
+## System Overview
+The POGS system provides a general and flexible framework for conducting online experiments involving real-time collaboration by human groups. The system is designed to help academic researchers administer a set of online tasks for groups of individuals who can interact and communicate with each other. The software contains functionality to configure, schedule, run, monitor, and analyze tasks and task performance results. Tasks can be completed sequentially or in parallel, depending on the configuration chosen by the resaercher. The software also provides a number of collaboration tools, such as a chat functionality, a to-do list, and a voting tool, which can be configured by the researcher for some or all of the tasks to be administered. 
+
+The core software is written in Java using the Spring Framework for the backend and JavaScript for the browser frontend. 
+
+From the participant’s point of view, each session starts when invited participants have logged in to the system. Participants can log in from different computers using Chrome, Safari, or Firefox. The system automatically leads the group through the scheduled tasks, collecting their answers, allowing the group to communicate, and ensuring that all members are synchronized through the progression of the tasks. Group members can simultaneously work on the same tasks while seeing other participants’ contributions live, similar to the features offered by Google Docs and video-conferencing software.
+
+We will now describe how to conduct an online experimental study using POGS, which starts with creating a **study**.
+
 ### Study
-The study is a container of several sessions. Normally a study will have conditions that will be applied to the sessions either in form of configuration changes, or different subject groups.
+**Study** is a collection of several **sessions**. Normally a **study** will have conditions that will be applied to the sessions either in form of configuration changes, or different subject groups.
 
 The study is also attached to a research group. Only researchers associated with the same research group(s) will be able to see the study and sessions data, and access its configurations.
 
