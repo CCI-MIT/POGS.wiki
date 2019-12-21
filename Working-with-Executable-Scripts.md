@@ -1,50 +1,250 @@
-The Javascript defined for TaskPlugins is run on the server using [Rhino Engine by Mozilla](https://developer.mozilla.org/en-US/docs/Mozilla/Projects/Rhino) and results are returned to the browser. This happens in the runners defined in the package `edu.mit.cci.pogs.runner`. The JavaScript Engine is defined in the `edu.mit.cci.pogs.runner.AbstractJavascriptRunner` class.
+
+# Executable scripts
+To allow the system's extensibility the Executable Scripts are used.
+
+The scripts can be executed in two different places:
+
+- The subject's browsers
+- Server
+
+The scripts run on the server using [Rhino Engine by Mozilla](https://developer.mozilla.org/en-US/docs/Mozilla/Projects/Rhino) .
+
+The scripts can be related to different entities:
+
+- Session
+  - Session wide script (Executed on subject's browsers in ALL of the session's workspace pages)
+  - Session Condition script to start perpetual session (Executed on server)
+  - Before session starts (Executed on server)
+  - After session ends (Executed on server)
+
+- Task
+  - Before task starts
+  - After task ends
+  - Scoring
+   
+## Session scripts
+### Session wide script
+  It is the only one of the override scripts that runs on the browser. All others run on the server.
+  This is used to provide extensibility on the workspace pages.
+  Ex.: The political polarization needed to change the subject's names and add a 'R' pr 'D' to their display names on all references.
+  This was achieved with the session wide script.
+  There are no special methods to register, the script is executed as is, after the POGS objects are loaded.
+  All items related to the workspace can be retrieved by the global `pogs` object.
+### Before session starts, after session ends
+Both scripts run just like their names say.
+The idea is to change some of the session variables.
+It was only used so far to update the final URL using a randomizer.
+
+This is a boilerplate code:
+```javascript
+//Variables injected in the script
+var _sessionExecutionAttributes = JSON.parse(sessionExecutionAttributes);
+var _teammates = JSON.parse(teammates);
 
 
-During the creation of a TaskPlugin configuration, you can specify three type of scripts to run: Script to run before work, Script to run after work and Script to score. Each of these scripts run in a separate runner on the backend. The mapping is as follows:
 
-* Script to run before work -> edu.mit.cci.pogs.runner.TaskBeforeWorkRunner
-* Script to run after work -> edu.mit.cci.pogs.runner.TaskAfterWorkRunner
-* Script to score ->  edu.mit.cci.pogs.runner.ScoringRunner
+var attributesToAddz = [{"attributeName": "SESSION_DONE_REDIRECT_URL",
+    "stringValue":""}]
 
-## TaskBeforeWorkRunner and TaskAfterWorkRunner
+//Variables to save after script is executed.
+sessionExecutionAttributesToAdd = JSON.stringify(attributesToAddz);
 
-These are two seperate classes but perform similar functions. The runnable gets a list of completed or yet to begin tasks, then checks of them have a script assigned to them, and then executes it
-
-```java
-for (CompletedTask ct : taskWrapper.getCompletedTasks()) {
-    if (taskConfiguration.getAfterWorkScriptId() == null) {
-        this.runScript(this.taskPlugin.getTaskAfterWorkJsContent(), ct);
-    } else {
-        ExecutableScript es = executableScriptDao.get(taskConfiguration.getAfterWorkScriptId());
-        this.runScript(es.getScriptContent(), ct);
-    }
-}
 ```
 
-## ScoringRunner
+In the future the idea is to extend this to other session attributes, and even change the task order 
+or schedule.
 
-If a no scoring script is defined, the runner will just look for a "TaskScore.js" file under the plugin folder and run it as such. If defined, the script Id will be used to get and run that script. 
+### Session Condition script to start perpetual session
+
+This condition script is used to start a session based in any condition.
+All the script needs to do is return true/false to trigger a session start and the *selected* subjects from the pool to begin a session.
+
+
+The only variable that is injected is the list of subjects with their attributes.
 
 ```javascript
-if (this.taskPlugin.isScriptType()) {
-    if (taskConfiguration.getScoreScriptId() == null) {
-        this.runScript(this.taskPlugin.getTaskScoreJsContent(), ct);
-    } else {
-        ExecutableScript es = executableScriptDao.get(taskConfiguration.getScoreScriptId());
-        this.runScript(es.getScriptContent(), ct);
-    }
-} 
-```
-Otherwise if no script is defined at all, an external scoring will be used. 
+//all checked in subjects
+var subjectsList = JSON.parse(subjects);
+for(var i=0; i < subjectsList.length; i ++) {
 
-```javascript
-else {
-    if (taskConfiguration.getScoreScriptId() == null) {
-        completedTaskService.scoreCompletedTask(ct, taskWrapper);
-    } else {
-        ExecutableScript es = executableScriptDao.get(taskConfiguration.getScoreScriptId());
-        this.runScript(es.getScriptContent(), ct);
+    for(var j=0 ; j < subjectsList[i].attributes.length; j ++){
+        if(subjectsList[i].attributes[j].attributeName == "politicalOrientation") {
+            if(subjectsList[i].attributes[j].stringValue == "democrat"){
+               selectedDemocrats.push(subjectsList[i].externalId); 
+            }
+        }
     }
 }
+
+shouldStart = true;
+subjectsToJoinSession = JSON.stringify(selectedSubjects);
+
 ```
+
+The variable names **MUST BE THE FOLLOWING**:
+- `shouldStart` - true or false if the session should start.
+- `subjectsToJoinSession`  - all selected subjects 
+
+## Task scripts
+
+All of the task scripts follow the same logic of variable injection and retrieval for saving.
+All task plugins can define their implementations for this plugins following the name convention:
+
+- taskBeforeWork.js
+- taskAfterWork.js
+- taskScore.js
+
+But to increase flexibility the same scripts can be overridden by customized versions of the scripts.
+
+Ex.: The researcher wants to change the calculation of the score of the Sudoku game. Instead of having to
+make a new plugin, the researcher can create a taskScore in the platform and override the plugin configuration's default script.
+
+### Task Before Work script
+The ideia for this script is to make new attributes using information that is only available at runtime.
+Ex.: The researcher wants to randomize the order of the subjects and have a turn based approach to solving a problem.
+```javascript
+var teammatez = JSON.parse(teammates);
+var taskConfigAttr = JSON.parse(taskConfigurationAttributes);
+
+var attributesToAddz = [{"attributeName": "colorHasSubjects", "stringValue":JSON.stringify(colorHasSubjects) },
+        {"attributeName": "subjectsHasColumns", "stringValue":JSON.stringify(subjectsHasColumn)}]
+
+completedTaskAttributesToAdd = JSON.stringify(attributesToAddz);
+
+```
+The complete list of injected variables is:
+- `sessionId` - The session database id
+- `completedTaskId`- The current completed task id [[Workspace flow and attributes]]
+- `subject` - The current subject object if running on solo mode
+- `isSolotTask` - If running in solo mode
+- `teammates` - The list of all teaamates of the current session. To know more about the attributes: [[Workspace flow and attributes]]
+- `taskConfigurationAttributes` - All the task configuration attributes
+- `completedTaskAttributes` - The current completed task attributes it is very unlikely that this will be filled when running in the before script. But expected to be filled on the after work script.
+
+The complete list of variables that are processed to save is:
+- `subjectAttributesToAdd` - JSON object of the attributes to add to the subjects.
+- `completedTaskAttributesToAdd` - JSON object of the attributes to add to the completed task attributes.
+
+### Task After Work script
+The idea for this script is to make new subject, or completed task attributes using information that is only available after the task execution.
+Ex.: The researcher wants to add to the subject's attributes his political orientation that was asked in a survey format.
+
+```javascript
+var _teammates = JSON.parse(teammates);
+var _subject = JSON.parse(subject);
+var _isSoloTask = isSoloTask;
+var _taskConfigurationAttributes = JSON.parse(taskConfigurationAttributes);
+var _completedTaskAttributes = JSON.parse(completedTaskAttributes);
+
+var politicalOrientation = "";
+for(var i = 0 ; i <  _completedTaskAttributes.length; i ++) {
+    if(_completedTaskAttributes[i].attributeName == "surveyAnswer0"){
+        if( _completedTaskAttributes[i].stringValue == "Republican") {
+            politicalOrientation = "republican";
+        } else {
+            politicalOrientation = "democrat";
+        }
+
+    }
+}
+
+//politicalOrientation
+
+_subjectAttributesToAdd = [{
+    "externalId": _subject.externalId,
+    "attributes": [{
+        "attributeName": "politicalOrientation",
+        "stringValue": politicalOrientation
+    }]
+}];
+
+subjectAttributesToAdd = JSON.stringify(_subjectAttributesToAdd);
+
+```
+This script goes through the survey's answers and looks for the "surveyAnswer0" to check if it was republican
+or democrat. And tags the subject by adding a subject attribute to him. 
+
+The list of variables is the same as the task before work.
+
+### Task Score script
+The idea is to have all answers and all task configurations and do the score calculation based on the desired
+algorithm. 
+The following is the full script used to score a Sudoku game.
+It is very important to notice one thing in this script : how it handles empty cells. The code may assume
+that the user has answered all cells, but that may punish the score. In this case  the comparison is only done
+on entries that the subjects have answered. Adding 1 if the answer was right, and 0 if it was wrong. If we had a penalty
+for wrong answers it would be good to differentiate empty from wrong answers.
+
+```javascript
+var _teammates = JSON.parse(teammates);
+var _subject = JSON.parse(subject);
+var _isSoloTask = isSoloTask;
+var _taskConfigurationAttributes = JSON.parse(taskConfigurationAttributes);
+var _completedTaskAttributes = JSON.parse(completedTaskAttributes);
+
+
+var answerSheet;
+
+var RIGHT_ANSWER_REWARD = 1;
+var WRONG_ANSWER_REWARD = 0;
+
+
+for(var i=0 ; i < _taskConfigurationAttributes.length; i ++) {
+    if(_taskConfigurationAttributes[i].attributeName == "answerSheet"){
+        answerSheet = _taskConfigurationAttributes[i].stringValue.split(",");
+        break;
+    }
+}
+
+var _completedTaskScore = {
+    "totalScore" : 0,
+    "numberOfRightAnswers" : 0,
+    "numberOfWrongAnswers" : 0,
+    "numberOfEntries" : 0,
+    "numberOfProcessedEntries" : 0,
+    "scoringData" : ""
+};
+
+var answerKeyMap = [];
+
+
+for(var k =0 ; k < answerSheet.length; k ++ ) {
+    answerKeyMap[k] = "";
+}
+
+for(var i=0 ; i < _completedTaskAttributes.length; i ++) {
+    if(_completedTaskAttributes[i].attributeName.indexOf("sudokuAnswer_") != -1){
+        var index = parseInt(_completedTaskAttributes[i].attributeName.replace("sudokuAnswer_",""));
+        var answer = _completedTaskAttributes[i].stringValue;
+        answerKeyMap[index] = answer;
+    }
+}
+
+for(var i=0 ;i < answerSheet.length; i++) {
+
+    _completedTaskScore.numberOfEntries++;
+    _completedTaskScore.numberOfProcessedEntries++;
+    if (answerSheet[i] == answerKeyMap[i]) {
+        _completedTaskScore.numberOfRightAnswers++;
+        _completedTaskScore.totalScore += RIGHT_ANSWER_REWARD;
+    } else {
+        _completedTaskScore.numberOfWrongAnswers++;
+        _completedTaskScore.totalScore += WRONG_ANSWER_REWARD;
+    }
+}
+
+
+completedTaskScore = JSON.stringify(_completedTaskScore);
+
+```
+
+The injected variables are basically the same of the previous scripts, please go to their definitions in case you need clarification.
+
+The output variable is the `completedTaskScore`. This variable will be saved in the database and it is not an array but only one object,
+Description of attributes of the `completedTaskScore`:
+- `totalScore` 
+- `numberOfRightAnswers`
+- `numberOfWrongAnswers`
+- `numberOfEntries` - In the case of the sudoku game the amount of empty cells the users need to fill in.
+- `numberOfProcessedEntries` - The entries that were processed. This is used in string comparisons, sometimes the entries need manual validation.
+- `scoringData` - This is where any kind of data is stored if needed afterwards. The strings that need human evaluation are a good example of that.
