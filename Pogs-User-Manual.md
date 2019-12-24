@@ -76,29 +76,31 @@ To create a new **research group** click **Admin** and then **Research groups**.
 ![Admin menu](images/adminMenu2.png)
 
 ## Assign Research Group to User <a id="assignResearchGroup"></a>
-To assign a **research group** to a certain user, go to **Admin** and then **Users**. Select the user's first name, last name, or email address. Under **Research groups**, make sure that the **research group** the **user** should be part of is selected in the right box under **Chosen groups**. Clicking on the name of the **research group** will move the name to the right box. You can undo this action by clicking on the name of the **research group** again. After finishing editing, click **Save user**.
+To assign a **research group** to a certain user, go to **Admin** and then **Users**. Select the user's first name, last name, or email address. It will open **Edit user** page. On this page, under **Research groups**, make sure that the **research group** the **user** should be part of is selected in the right box under **Chosen groups**. Clicking on the name of the **research group** will move the name to the right box. You can undo this action by clicking on the name of the **research group** again. After finishing editing, click **Save user**.
 
 ![Admin menu](images/researchGroup.png)
 
 
 ## Study
-As described before the study is a container of sessions. All the sessions your user can see are listed in [this link](http://baphomet2.mit.edu/admin/studies).
-To create a new session just click the button, to edit a current session click on its name on the listing page.
-The study has the following fields:
+**Study** is a container of sessions. All the **studies** a user can see are listed [here](http://pogs.info/admin/studies).
+Click **Create new study** to create a new **study**. To edit an existing **study**, click the name of the study under **Study name** and click **Edit study**.
 
-- Study name - How it is going to be referred in the future.
-- Description - A more detailed description of the study.
-- Session prefix - This is a prefix that will be applyied to all sessions , usually letters and numbers without spaces or special characters.
-- Research group - This association will enforce who has the ability to see and edit the study. **Make sure to include at least one of the research groups your user is associated with otherwise you will not be able to edit this study after saving.**
+The **Edit study** page has the following fields:
 
-To save or create just click on the blue button. Or hit cancel to undo any unsaved changes.
+- Study name: A short description of the study, which will determine how it is going to be referred in the future.
+- Description: A more detailed description of the study.
+- Session prefix: This is a prefix that will be applied to all sessions under the given study. Usually contains letters and numbers without spaces or special characters.
+- Research groups - This association will determine who has the permission to see and edit the study. **_Make sure to include at least one of the research groups you or other users of your team is associated with; otherwise you will not be able to edit this study after saving_**.
+
+To save the changes, click **Save study**. Or hit **Cancel** to undo any unsaved changes.
 ![Admin menu](images/sessionEdit.png)
+
 ## Task Plugin Configuration<a id="taskPluginConfig"></a>
-All tasks in the POGS system will have a task plugin associated with them. All the plugins can be seen by clicking on the admin menu **Task plugin**.
+After setting a **study**, you may want to set up specific tasks that will be used for the **study**. All tasks in the POGS system will have a **task plugin** associated with them. All the **task plugins** can be seen by clicking **Admin** on the top menu bar and then **Task plugins** or [here](https://pogs.info/admin/taskplugins).
 
 ![Admin menu](images/adminMenu2.png)
 
-There are several types of plugins. Ideially the researcher already created the list of tasks he wants to run beforehand. So this is the step to create a configuration that will reflect what you want from a task using the desired plugin.
+There are several types of **task plugins**. Ideially researchers should have already created the list of tasks they want to run beforehand and decide specific configurations for each task. So this is the step to create a configuration that will reflect what you want from a task using the desired plugin.
 
 All plugin configuration will be different, but all of them will have the  configuration name field. Remember the name you gave to the configuration because it will be needed in the next step.
 
