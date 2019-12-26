@@ -1,97 +1,106 @@
-#Pogs user manual
-Welcome to the POGS user manual. The purpose of this document is to give a broad overview of the system inner works, and provide a basic tutorial on how to create a study from beginning to end.
+# POGS User Manual
+This is the user manual for the Platform for Online Group Studies (POGS). The purpose of this document is to give a broad overview of the system inner works, and provide a basic tutorial on how to create a study from beginning to end.
 
-## System overview
-The POGS system is structured in a way that helps it achieve the execution of a set of online tasks by groups of individuals, that can interact and contact each other with several different configurations.
-It all starts with the study.
+## System Overview
+The POGS system provides a general and flexible framework for conducting online experiments involving real-time collaboration by human groups. The system is designed to help academic researchers administer a set of online tasks for groups of individuals who can interact and communicate with each other. The software contains functionality to configure, schedule, run, monitor, and analyze tasks and task performance results. Tasks can be completed sequentially or in parallel, depending on the configuration chosen by the resaercher. The software also provides a number of collaboration tools, such as a chat functionality, a to-do list, and a voting tool, which can be configured by the researcher for some or all of the tasks to be administered. 
+
+The core software is written in Java using the Spring Framework for the backend and JavaScript for the browser frontend. 
+
+From the participant’s point of view, each session starts when invited participants have logged in to the system. Participants can log in from different computers using Chrome, Safari, or Firefox. The system automatically leads the group through the scheduled tasks, collecting their answers, allowing the group to communicate, and ensuring that all members are synchronized through the progression of the tasks. Group members can simultaneously work on the same tasks while seeing other participants’ contributions live, similar to the features offered by Google Docs and video-conferencing software.
+
+We will now describe how to conduct an online experimental study using POGS, which starts with creating a **study**.
+
 ### Study
-The study is a container of several sessions. Normally a study will have conditions that will be applied to the sessions either in form of configuration changes, or different subject groups.
+**Study** is a collection of several **sessions**. In many cases, a **study** may include various conditions (e.g., control condition and experimental conditions) that are applied to the associated **sessions** either in the form of configuration changes (e.g., disable the **communication** functionality for a certain condition), or different subject groups (e.g., create conditions based on participant attributes which are collected a priori). 
 
-The study is also attached to a research group. Only researchers associated with the same research group(s) will be able to see the study and sessions data, and access its configurations.
+The **study** is also attached to a **research group**. Only researchers associated with the same **research group**(s) will be able to see the **study** and **session** data, and access its configurations.
 
 ### Session
-A session is a scheduled event, or a perpetual event, that uses a set of pre configured settings that allow invited "subjects" to participate in solving a set of tasks in a predefined time period.
+A **session** is a scheduled event, or a perpetual event, that uses a set of pre-configured settings that allow invited **subjects** to participate in performing a set of **tasks** in a predefined time period.
 
-The session has the following lifecycle:
---
+#### The _session_ has the following lifecycle:
 
-1. **Initial state** (before any scheduling is done)
-2. **Scheduled state** (the session has a date to start and is waiting until that time comes, or if all subjects that were set to participate check in.
-3. **Running state** (the session is running and the subjects are interacting.
-4. **Final state** (the session has gathered all data from its execution, the scoring is done and all data is ready to be exported or replayed.
+
+1. **Initial state**: Before any scheduling is done
+2. **Scheduled state**: A date and time to start the **session** is scheduled. The **session**  is set to start on the scheduled time or when all **subjects** that were set to participate check in.
+3. **Running state**: The **session** is running and the **subjects** are participating in the tasks.
+4. **Final state**: The **session** has gathered all data from its execution, the scoring is done, and all data is ready to be exported or replayed.
 
 
 #### The session page flow<a id="sessionPageFlow"></a>
 
-The subjects check in and if the session is set to start in at least 10 minutes they are redirected to the waiting room page, if not they are shown a message that says he/she is too early.
+The **subjects** check in and if the **session** is set to start in at least 10 minutes they are redirected to the **waiting room** page; if not, they are shown a message that says they came to the **session** too early.
 
-The session are composed of a sequence of pages that the subjects are automatically guided through.
+The **session** is composed of a sequence of pages that the **subjects** are automatically guided through.
 
 This is the current session page flow:
 
 
 Page number         | Page           | Description     |
 --------------------|------------------|------------------|
-1 | Check in page   | The page asks for the external id the researches sent before the session starts.   |
-2 | Waiting room   | The page were subjects that have successfully checked in will wait for the session scheduled time or wait until the desired amount of subjecst check in.   |
-3 | Session intro page   | If set this page will be displayed to all subjects before all else, this is usually good time to explain how the session will run and give extra information like the communication capabilities and how they are expected to work   |
-4 | Diplay name   | If set we allow the subjects to change their display names. By default they will be set equal to the external id or set to what the researcher set them to be.
-5 | Team roster   | If set we allow the subjects to see their team roster before the tasks begin.
-6 ... n| Task states | The task states will be described in a following section.
-n ... n+1| Done page | If set the final page is displayed  and if set the scoreboard is also displayed.
-n+1| Redirect | If set we redirect the user to a final URL.
+1 | Check-in page   | This page asks the subject for the external ID the researchers sent to the subject before the session starts.   |
+2 | Waiting room   | Subjects that have successfully checked in will wait for the scheduled start time or wait until the set number of subjecsts have checked in.   |
+3 | Session intro page   | If enabled, this page will be displayed to all subjects before tasks. This is usually a good place to explain how the session will run and to give extra information such as the interface layout, communication capabilities, and how they are expected to work using the system.   |
+4 | Diplay name   | If enabled, it allows the subjects to change their display names. By default, they will be set as equal to the external ID. Researchers can also set a new display name, different from the external ID.  
+5 | Team roster   | If enabled, the system allows the subjects to see their team roster before the tasks begin.
+6 ... n| Task states | The task states will be described in the next section.
+n ... n+1| Done page | If enabled, the final page is displayed. Researchers can choose to show a thank you message, or post-session instructions. If scoring is enabled, the scoreboard will be displayed during this state.
+n+1| Redirect | If enabled, the system redirects the user to an external site, determined by the researcher.
 
 ##Task
-Tasks are the activities that the subjects will be asked to work on during the session. Tipically a task is a challenge that can be done either in a group setting or in solo mode. However before the actual work the task can have some extra pages following a page flow described next.
+**Tasks** are the activities that the **subjects** will be asked to work on during the **session**. Typically a **task** is an exercise that can be done either in a group or solo mode. The actual **task** page is often preceded by extra pages where researchers can provide information about task requirements, as described in the following. 
 
 ### The task page flow <a id="taskPageFlow"></a>
 
-The tasks also have a sequence of pages, that the subjects are automatically guided through. 
+Each **task** is to be presented through several pages sequentionally, through which the **subjects** are automatically guided. 
 
-If the session was set to allow tasks to be run in parallel the **tasks will only have the work stage**.
+If the **session** is set to allow **tasks** to be run in parallel (i.e., tasks will be presented simultaneously instead of sequentially), the _tasks will only have the task work stage_.
 
 
-Page number         | Page             | Description     |
+Page number         | Page           | Description     |
 --------------------|------------------|------------------|
-1 | Task Intro   | If set in sequential mode and if set to true, the system displays the intro information.   |
-2 | Task Primer   | If set in sequential mode and if set to true, the system displays a primer page for information regarding the task like an image or a set of words to be memorized   |
-3 | Task work   | This is the actual task work page that the subjects will work and interact with each other.|
+1 | Task Intro   | If enabled (and if the task execution type under **Advanced - Tasks** is set to one of the sequential modes), the system displays an introduction page.   |
+2 | Task Primer   | If enabled (and if the task execution type under **Advanced - Tasks** is set to one of the sequential modes),the system displays a primer page for information regarding the given task. A primer can be used for tasks that include a stimulus to be shown for a short period of time before the actual task (e.g., displaying content that needs to be memorized in the subsequent page) or when there is need for displaying additional information on a separate page following the task intro (e.g., displaying a practice question of logic puzzles).    |
+3 | Task work   | This is the actual task work page that the subjects will work on with other group members.|
 
------
 
-# Tutorial:
-This tutorial will guide the researcher to create a working study with a session. 
-## Create researh group
-The first step after [login](http://baphomet2.mit.edu/login) is to either create a research group or assing one to the current user.
-This can be done in the [Admin home](http://baphomet2.mit.edu/admin):
-To create a new research group click in **Research groups** .
-To change the research group associated with a user click in **Users**.
 
-![Admin menu](images/adminMenu.png)
+#Tutorial
+This tutorial will guide researchers to create a working study with sessions. 
 
-## Assign research group to user
-To assign a research group just make sure that the research group name is on the box to the right. Clicking on the research group name will send it to the box to the right. You can undo the action by clicking on the research group name, this will send the research group back to the left panel. After it has the desired setup of research groups, click **Save user**.
+## Create Researh Group
+The first step after [login](https://pogs.info/admin) is to create a **research group**. If you would like to join an existing **research group**, you can [assign that **research group** to you or other users](#assignResearchGroup) who will manage the study.
 
-![Admin menu](images/researchGroup.png)
-
-## Study
-As described before the study is a container of sessions. All the sessions your user can see are listed in [this link](http://baphomet2.mit.edu/admin/studies).
-To create a new session just click the button, to edit a current session click on its name on the listing page.
-The study has the following fields:
-
-- Study name - How it is going to be referred in the future.
-- Description - A more detailed description of the study.
-- Session prefix - This is a prefix that will be applyied to all sessions , usually letters and numbers without spaces or special characters.
-- Research group - This association will enforce who has the ability to see and edit the study. **Make sure to include at least one of the research groups your user is associated with otherwise you will not be able to edit this study after saving.**
-
-To save or create just click on the blue button. Or hit cancel to undo any unsaved changes.
-![Admin menu](images/sessionEdit.png)
-## Task Plugin Configuration<a id="taskPluginConfig"></a>
-All tasks in the POGS system will have a task plugin associated with them. All the plugins can be seen by clicking on the admin menu **Task plugin**.
+To create a new **research group** click **Admin** and then **Research groups**. Then, click **Create new Research Group**. Enter a group name and hit **Create Research Group**.
 
 ![Admin menu](images/adminMenu2.png)
 
-There are several types of plugins. Ideially the researcher already created the list of tasks he wants to run beforehand. So this is the step to create a configuration that will reflect what you want from a task using the desired plugin.
+## Assign Research Group to User <a id="assignResearchGroup"></a>
+To assign a **research group** to a certain user, go to **Admin** and then **Users**. Select the user's first name, last name, or email address. It will open **Edit user** page. On this page, under **Research groups**, make sure that the **research group** the **user** should be part of is selected in the right box under **Chosen groups**. Clicking on the name of the **research group** will move the name to the right box. You can undo this action by clicking on the name of the **research group** again. After finishing editing, click **Save user**.
+
+![Admin menu](images/researchGroup.png)
+
+
+## Study
+**Study** is a container of sessions. All the **studies** a user can see are listed [here](http://pogs.info/admin/studies).
+Click **Create new study** to create a new **study**. To edit an existing **study**, click the name of the study under **Study name** and click **Edit study**.
+
+The **Edit study** page has the following fields:
+
+- Study name: A short description of the study, which will determine how it is going to be referred in the future.
+- Description: A more detailed description of the study.
+- Session prefix: This is a prefix that will be applied to all sessions under the given study. Usually contains letters and numbers without spaces or special characters.
+- Research groups - This association will determine who has the permission to see and edit the study. **_Make sure to include at least one of the research groups you or other users of your team is associated with; otherwise you will not be able to edit this study after saving_**.
+
+To save the changes, click **Save study**. Or hit **Cancel** to undo any unsaved changes.
+![Admin menu](images/sessionEdit.png)
+
+## Task Plugin Configuration<a id="taskPluginConfig"></a>
+After setting a **study**, you may want to set up specific tasks that will be used for the **study**. All tasks in the POGS system will have a **task plugin** associated with them. All the **task plugins** can be seen by clicking **Admin** on the top menu bar and then **Task plugins** or [here](https://pogs.info/admin/taskplugins).
+
+![Admin menu](images/adminMenu2.png)
+
+There are several types of **task plugins**. Ideially researchers should have already created the list of tasks they want to run beforehand and decide specific configurations for each task. So this is the step to create a configuration that will reflect what you want from a task using the desired plugin.
 
 All plugin configuration will be different, but all of them will have the  configuration name field. Remember the name you gave to the configuration because it will be needed in the next step.
 
