@@ -96,15 +96,32 @@ To save the changes, click **Save study**. Or hit **Cancel** to undo any unsaved
 ![Admin menu](images/sessionEdit.png)
 
 ## Task Plugin Configuration<a id="taskPluginConfig"></a>
-After setting a **study**, you may want to set up specific tasks that will be used for the **study**. All tasks in the POGS system will have a **task plugin** associated with them. All the **task plugins** can be seen by clicking **Admin** on the top menu bar and then **Task plugins** or [here](https://pogs.info/admin/taskplugins).
+After setting a **study**, you may want to set up specific tasks that will be used for the **study**. All tasks in the POGS system have a **task plugin** associated with them. **Task plugins** provide ways to customize the **tasks** researchers want to use in their **study**. Each **task** must use one of the available **task plugins**, but if researchers want to build their own plugin, they can do so following the guide [here](https://github.com/CCI-MIT/POGS/wiki/Working-with-Plugins). All the **task plugins** can be seen by clicking **Admin** on the top menu bar and then **Task plugins** or [here](https://pogs.info/admin/taskplugins).
 
 ![Admin menu](images/adminMenu2.png)
 
-There are several types of **task plugins**. Ideially researchers should have already created the list of tasks they want to run beforehand and decide specific configurations for each task. So this is the step to create a configuration that will reflect what you want from a task using the desired plugin.
-
-All plugin configuration will be different, but all of them will have the  configuration name field. Remember the name you gave to the configuration because it will be needed in the next step.
+There are several types of **task plugins**. See [the developer manual for task plugins] (https://github.com/CCI-MIT/POGS/wiki/Working-with-Plugins) for the detailed descriptions of various **task plugins** and how to develop them. Ideally researchers should have a list of tasks they want to run and have decided specific configurations for each task (according to their study design) prior to this step. When you try to edit a specific configuration 
 
 ![Admin menu](images/surveyPlugin.png)
+All plugin configurations will be different, but all of them have the configuration name field as shown in the image above. Remember the name you gave to the configuration as it will be needed when you create a **task**. 
+
+Checking the box for **Use override scripts** will open options to add three types of executable scripts: **Script to run before work**, **Script to run after work**, and **Script to to score**. These scripts Details on how to create and use these scripts are described in [the developer manual for executable scripts](https://github.com/CCI-MIT/POGS/wiki/Working-with-Executable-Scripts). Briefly speaking, **script to run before work** allows researchers to user information available at runtime  
+
+ **Script to run before work  unchecked unless you have a special setting that requires 
+
+In this manual, we will introduce several built-in **task plugins** and how to use them as a researcher user. 
+
+### Types of Task Plugins
+ - Sudoku: Simple sudoku game.
+ - Whack-A-Mole: A simple click on the appearing mole 
+ - Typing: Allows subjects to type at the same time, similar to Google Docs.
+ - Typing with colors: Allows subjects to first pick the color they will use.
+ - Equation: Allow users to type equations that comply with the imposed rules, like not allowing or enforcing specific digits.
+ - Memory Grid: A memory game, that first shows the texts to be memorized and then allows users to input the answers in a grid
+ - Minimum effort: A minimum effort game
+ - Survey: A form like survey that can use some variables like the subjects names and tasks names
+ - Survey with two fields: Allows for one question to have to answer fields that require different subject's answers.
+
 ## Task
 Creating a task can be divided in may areas:
 ### Basic configuration
