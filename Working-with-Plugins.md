@@ -159,7 +159,8 @@ can be called from the `this` context of this taskplugin object.
 Normally we encapsulate the `this` reference to use in later stages.
 The following code is a suggestion, but not mandatory: 
 
-```
+```javascript
+
 var xxxxTaskPlugin = pogs.createPlugin('xxxTaskPlugin',function(){
 
 
