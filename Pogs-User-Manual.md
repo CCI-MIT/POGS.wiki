@@ -22,7 +22,7 @@ To create a new **research group** click **Admin** and then **Research groups**.
 ### Assign Research Group to User <a id="assignResearchGroup"></a>
 To assign a **research group** to a certain user, go to **Admin** and then **Users**. Select the user's first name, last name, or email address. It will open **Edit user** page. On this page, under **Research groups**, make sure that the **research group** the **user** should be part of is selected in the right box under **Chosen groups**. Clicking on the name of the **research group** will move the name to the right box. You can undo this action by clicking on the name of the **research group** again. After finishing editing, click **Save user**.
 
-![Admin menu](images/researchGroup.png)
+![research group](images/researchGroup.png)
 
 
 ### Study
@@ -33,7 +33,7 @@ Each **study** is associated with a **research group**. Only users associated wi
 
 To create a new **study**, go to **Studies** on the top menu and click **Create new study**. To edit an existing **study**, click the name of the study under **Study name** and click **Edit study**.
 
-![Admin menu](images/sessionEdit.png)
+![session edit](images/sessionEdit.png)
 
 The **Edit study** page has the following fields:
 
@@ -45,11 +45,13 @@ The **Edit study** page has the following fields:
 To save the changes, click **Save study**. Or hit **Cancel** to undo any unsaved changes.
 
 ### Task Plugin Configuration<a id="taskPluginConfig"></a>
-After setting a **study**, you may want to set up specific tasks that will be used for the **study**. All tasks in the POGS system have a **task plugin** associated with them. **Task plugins** provide ways to customize the **tasks** you want to use in your **study**. Each **task** must use one of the available **task plugins**, but if you want to build their own plugin, you can do so following the guide [here](https://github.com/CCI-MIT/POGS/wiki/Working-with-Plugins). All the **task plugins** can be seen by clicking **Admin** on the top menu bar and then **Task plugins** or [here](https://pogs.info/admin/taskplugins).
+After setting a **study**, you need to set up **tasks** that will be used for the **study**. A **task** in POGS has a **task plugin** associated with it, and you should create a **task plugin** first before creating a task. **Task plugins** provide ways to customize the **tasks** you want to use in your **study**. Each **task** must use one of the available **task plugins**, but if you want to build your own plugin, you can do so following the [developer manual for task plugins](https://github.com/CCI-MIT/POGS/wiki/Working-with-Plugins). All the **task plugins** can be seen by clicking **Admin** on the top menu bar and then **Task plugins**.
 
 ![Admin menu](images/adminMenu2.png)
 
-There are several types of **task plugins**. See [the developer manual for task plugins] (https://github.com/CCI-MIT/POGS/wiki/Working-with-Plugins) for the detailed descriptions of various **task plugins** and how to develop them. Ideally you should have a list of tasks you want to run and have decided specific configurations for each task (according to your study design) prior to this step. When you try to edit a specific configuration, you will see this page.
+Once you click **Task plugins**, you will a list of currently available **task plugins**. See the [developer manual for task plugins] (https://github.com/CCI-MIT/POGS/wiki/Working-with-Plugins) for the detailed descriptions of various **task plugins** and how to develop them. Ideally, you should have a list of tasks you want to run and have decided specific configurations for each task according to your study design prior to this step. 
+
+When you try to edit a specific configuration, you will see a page like this.
 
 ![Admin menu](images/surveyPlugin.png)
 All plugin configurations will be different, but all of them have the configuration name field as shown in the image above. Remember the name you gave to the configuration as it will be needed when you create a **task**. 
