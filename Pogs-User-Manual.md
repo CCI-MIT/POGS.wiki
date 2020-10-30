@@ -1,74 +1,18 @@
 # POGS User Manual
-This is the user manual for the Platform for Online Group Studies (POGS). The purpose of this document is to give a broad overview of the system inner works, and provide a basic tutorial on how to create a study from beginning to end. Here **user** refers to researchers who use this system for administering online lab sessions for their research studies (we will use **researchers** and **users** interchangeably). We will use **subjects** or **participants** to refer to individuals who are invited to these sessions to participate in the research.
+
+This is the user manual for the Platform for Online Group Studies (POGS). The purpose of this document is to give a broad overview of the system and to provide a basic tutorial for users on how to create a study from beginning to end. Here **user** refers to researchers who use this system for administering online laboratory experiments for their research studies (we will use **researchers** and **users** interchangeably). We will use **subjects** or **participants** to refer to individuals who are invited to a session in POGS as part of a research study.
 
 ## System Overview
-The POGS system provides a general and flexible framework for conducting online experiments involving real-time collaboration by human groups. The system is designed to help academic researchers administer a set of online tasks for groups of individuals who can interact and communicate with each other. The software contains functionality to configure, schedule, run, monitor, and analyze tasks and task performance results. Tasks can be completed sequentially or in parallel, depending on the configuration chosen by the resaercher. The software also provides a number of collaboration tools, such as a chat functionality, a to-do list, and a voting tool, which can be configured by the researcher for some or all of the tasks to be administered. 
+POGS provides a general and flexible framework for conducting online experiments involving synchronous collaboration on a set of tasks by a group of human and non-human agents. The software contains functionality to configure, schedule, run and monitor sessions as well as analyze task performance results. Tasks can be completed sequentially or in parallel, depending on the configuration chosen by the resaercher. The system supports a variety of task types including collaborative typing similar to Google Doc, multi-player games (e.g., sudoku, whac-a-mole, coordination games), multiple-choice tests, and survey. The software also provides a number of communication and collaboration tools, such as a text chat functionality, a to-do list, and a voting tool, which can be configured by the researcher for some or all of the tasks to be administered. POGS is designed to support sophisticated research designs that involve the collection of both individual-level and group-level data. For example, a researcher can administer a pre-test questionnaire (completed independently), a series of interactive group tasks in various types, and a post-test questionnare (completed independently) within a single platform without manually sending participants to different links. 
+
+Participants can join a session hosted on POGS from anywhere as long as they have stable internet connectivity. Participants who sign up for a study usually receive a URL to a session, which starts when a set number of invited participants have logged in to the system. We recommend particpants use the **Chrome** browser to access the session. Once a session starts, participants are automatically led to complete the scheduled, timed tasks. Input from all group members are synchronized through the progression of the tasks and visible to all members.  
 
 The core software is written in Java using the Spring Framework for the backend and JavaScript for the browser frontend. 
 
-From the participant’s point of view, each session starts when invited participants have logged in to the system. Participants can log in from different computers using Chrome, Safari, or Firefox. The system automatically leads the group through the scheduled tasks, collecting their answers, allowing the group to communicate, and ensuring that all members are synchronized through the progression of the tasks. Group members can simultaneously work on the same tasks while seeing other participants’ contributions live, similar to the features offered by Google Docs and video-conferencing software.
+## Tutorial
+We will now describe how to conduct an online experimental study using POGS.  
 
-We will now describe how to conduct an online experimental study using POGS, which starts with creating a **study**.
-
-### Study
-**Study** is a collection of several **sessions**. In many cases, a **study** may include various conditions (e.g., control condition and experimental conditions) that are applied to the associated **sessions** either in the form of configuration changes (e.g., disable the **communication** functionality for a certain condition), or different subject groups (e.g., create conditions based on participant attributes which are collected a priori). 
-
-The **study** is also attached to a **research group**. Only users associated with the same **research group**(s) will be able to see the **study** and **session** data, and access its configurations.
-
-### Session
-A **session** is a scheduled event, or a perpetual event, that uses a set of pre-configured settings that allow invited **subjects** to participate in performing a set of **tasks** in a predefined time period.
-
-#### The _session_ has the following lifecycle:
-
-
-1. **Initial state**: Before any scheduling is done
-2. **Scheduled state**: A date and time to start the **session** is scheduled. The **session**  is set to start on the scheduled time or when all **subjects** that were set to participate check in.
-3. **Running state**: The **session** is running and the **subjects** are participating in the tasks.
-4. **Final state**: The **session** has gathered all data from its execution, the scoring is done, and all data is ready to be exported or replayed.
-
-
-#### The session page flow<a id="sessionPageFlow"></a>
-
-The **subjects** check in and if the **session** is set to start in at least 10 minutes they are redirected to the **waiting room** page; if not, they are shown a message that says they came to the **session** too early.
-
-The **session** is composed of a sequence of pages that the **subjects** are automatically guided through.
-
-This is the current session page flow:
-
-
-Page number         | Page           | Description     |
---------------------|------------------|------------------|
-1 | Check-in page   | This page asks the subject for the external ID the researchers sent to the subject before the session starts.   |
-2 | Waiting room   | Subjects that have successfully checked in will wait for the scheduled start time or wait until the set number of subjecsts have checked in.   |
-3 | Session intro page   | If enabled, this page will be displayed to all subjects before tasks. This is usually a good place to explain how the session will run and to give extra information such as the interface layout, communication capabilities, and how they are expected to work using the system.   |
-4 | Diplay name   | If enabled, it allows the subjects to change their display names. By default, they will be set as equal to the external ID. Researchers can also set a new display name, different from the external ID.  
-5 | Team roster   | If enabled, the system allows the subjects to see their team roster before the tasks begin.
-6 ... n| Task states | The task states will be described in the next section.
-n ... n+1| Done page | If enabled, the final page is displayed. Researchers can choose to show a thank you message, or post-session instructions. If scoring is enabled, the scoreboard will be displayed during this state.
-n+1| Redirect | If enabled, the system redirects the user to an external site, determined by the researcher.
-
-##Task
-**Tasks** are the activities that the **subjects** will be asked to work on during the **session**. Typically a **task** is an exercise that can be done either in a group or solo mode. The actual **task** page is often preceded by extra pages where researchers can provide information about task requirements, as described in the following. 
-
-### The task page flow <a id="taskPageFlow"></a>
-
-Each **task** is to be presented through several pages sequentionally, through which the **subjects** are automatically guided. 
-
-If the **session** is set to allow **tasks** to be run in parallel (i.e., tasks will be presented simultaneously instead of sequentially), the _tasks will only have the task work stage_.
-
-
-Page number         | Page           | Description     |
---------------------|------------------|------------------|
-1 | Task Intro   | If enabled (and if the task execution type under **Advanced - Tasks** is set to one of the sequential modes), the system displays an introduction page.   |
-2 | Task Primer   | If enabled (and if the task execution type under **Advanced - Tasks** is set to one of the sequential modes),the system displays a primer page for information regarding the given task. A primer can be used for tasks that include a stimulus to be shown for a short period of time before the actual task (e.g., displaying content that needs to be memorized in the subsequent page) or when there is need for displaying additional information on a separate page following the task intro (e.g., displaying a practice question of logic puzzles).    |
-3 | Task work   | This is the actual task work page that the subjects will work on with other group members.|
-
-
-
-#Tutorial
-This tutorial will guide users to create a working study with sessions. 
-
-## Create Researh Group
+### Create Researh Group
 The first step after [login](https://pogs.info/admin) is to create a **research group**. If you would like to join an existing **research group**, you can [assign that **research group** to you or other users](#assignResearchGroup) who will manage the study.
 
 To create a new **research group** click **Admin** and then **Research groups**. Then, click **Create new Research Group**. Enter a group name and hit **Create Research Group**.
@@ -314,3 +258,22 @@ This page enables the researcher to crate/edit channels similar to group chats t
 
 
 ![](images/channelSubjectDisplay.png)
+
+This project has been supported by 
+
+Contributors (in an alphabetical order): 
+
+- Johannes Bachhuber
+- Carlos Botelho
+- Noah Friedkin
+- Yeonjeong Kim
+- Young Ji Kim 
+- Thomas W. Malone
+- Ashwini Patil
+- Santha Meena Ramamoorthy
+- Ambuj Singh
+- Chandana Upadhyaya
+- Anita Williams Woolley
+- Min Jian Yang
+
+If you have questions, please contact Young Ji Kim (ykim@comm.ucsb.edu).
