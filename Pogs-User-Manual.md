@@ -10,7 +10,7 @@ Participants can join a session hosted on POGS from anywhere as long as they hav
 The core software is written in Java using the Spring Framework for the backend and JavaScript for the browser frontend. 
 
 ## Tutorial
-We will now describe how to conduct an online experimental study using POGS.  
+We will now describe how to conduct a study using POGS.  
 
 ### Create Researh Group
 The first step after [login](https://pogs.info/admin) is to create a **research group**. If you would like to join an existing **research group**, you can [assign that **research group** to you or other users](#assignResearchGroup) who will manage the study.
@@ -19,27 +19,32 @@ To create a new **research group** click **Admin** and then **Research groups**.
 
 ![Admin menu](images/adminMenu2.png)
 
-## Assign Research Group to User <a id="assignResearchGroup"></a>
+### Assign Research Group to User <a id="assignResearchGroup"></a>
 To assign a **research group** to a certain user, go to **Admin** and then **Users**. Select the user's first name, last name, or email address. It will open **Edit user** page. On this page, under **Research groups**, make sure that the **research group** the **user** should be part of is selected in the right box under **Chosen groups**. Clicking on the name of the **research group** will move the name to the right box. You can undo this action by clicking on the name of the **research group** again. After finishing editing, click **Save user**.
 
 ![Admin menu](images/researchGroup.png)
 
 
-## Study
-**Study** is a container of sessions. All the **studies** a user can see are listed [here](http://pogs.info/admin/studies).
-Click **Create new study** to create a new **study**. To edit an existing **study**, click the name of the study under **Study name** and click **Edit study**.
+### Study
+
+**Study** is a collection of several **sessions**. In some cases, a **study** may involve various conditions (e.g., control condition and experimental conditions), which can be reflected in configurations in the associated **sessions**. For example, if researchers want to vary the availability of communication media across different conditions, they can enable **communication** (i.e., text chat) in one condition and disable it in another condition.  
+
+Each **study** is associated with a **research group**. Only users associated with the same **research group**(s) are able to see the configurations and data for the **study** and **session**. 
+
+To create a new **study**, go to **Studies** on the top menu and click **Create new study**. To edit an existing **study**, click the name of the study under **Study name** and click **Edit study**.
+
+![Admin menu](images/sessionEdit.png)
 
 The **Edit study** page has the following fields:
 
-- Study name: A short description of the study, which will determine how it is going to be referred in the future.
-- Description: A more detailed description of the study.
-- Session prefix: This is a prefix that will be applied to all sessions under the given study. Usually contains letters and numbers without spaces or special characters.
-- Research groups - This association will determine who has the permission to see and edit the study. **_Make sure to include at least one of the research groups you or other users of your team is associated with; otherwise you will not be able to edit this study after saving_**.
+- **Study name**: A short title of the study. This title is shown in the admin menu page under **Studies** and is not visible to the participants. 
+- **Description**: A more detailed description of the study.
+- **Session prefix**: This is a prefix that will be applied to all sessions associated with the current study. The prefix contains letters and/or numbers without spaces or special characters.
+- **Research groups** - Members of the research groups in the **Chosen groups** have the permission to see and edit the study. **Make sure to include at least one of the research groups you or other users of your team are associated with; otherwise you will not be able to edit this study after saving**.
 
 To save the changes, click **Save study**. Or hit **Cancel** to undo any unsaved changes.
-![Admin menu](images/sessionEdit.png)
 
-## Task Plugin Configuration<a id="taskPluginConfig"></a>
+### Task Plugin Configuration<a id="taskPluginConfig"></a>
 After setting a **study**, you may want to set up specific tasks that will be used for the **study**. All tasks in the POGS system have a **task plugin** associated with them. **Task plugins** provide ways to customize the **tasks** you want to use in your **study**. Each **task** must use one of the available **task plugins**, but if you want to build their own plugin, you can do so following the guide [here](https://github.com/CCI-MIT/POGS/wiki/Working-with-Plugins). All the **task plugins** can be seen by clicking **Admin** on the top menu bar and then **Task plugins** or [here](https://pogs.info/admin/taskplugins).
 
 ![Admin menu](images/adminMenu2.png)
