@@ -1,31 +1,29 @@
-# POGS User Manual
-
 This is the user manual for the Platform for Online Group Studies (POGS). The purpose of this document is to give a broad overview of the system and to provide a basic tutorial for users on how to create a study from beginning to end. Here **user** refers to researchers who use this system for administering online laboratory experiments for their research studies (we will use **researchers** and **users** interchangeably). We will use **subjects** or **participants** to refer to individuals who are invited to a session in POGS as part of a research study.
 
-## System Overview
+# System Overview
 POGS provides a general and flexible framework for conducting online experiments involving synchronous collaboration on a set of tasks by a group of human and non-human agents. The software contains functionality to configure, schedule, run and monitor sessions as well as analyze task performance results. Tasks can be completed sequentially or in parallel, depending on the configuration chosen by the resaercher. The system supports a variety of task types including collaborative typing similar to Google Doc, multi-player games (e.g., sudoku, whac-a-mole, coordination games), multiple-choice tests, and survey. The software also provides a number of communication and collaboration tools, such as a text chat functionality, a to-do list, and a voting tool, which can be configured by the researcher for some or all of the tasks to be administered. POGS is designed to support sophisticated research designs that involve the collection of both individual-level and group-level data. For example, a researcher can administer a pre-test questionnaire (completed independently), a series of interactive group tasks in various types, and a post-test questionnare (completed independently) within a single platform without manually sending participants to different links. 
 
 Participants can join a session hosted on POGS from anywhere as long as they have stable internet connectivity. Participants who sign up for a study usually receive a URL to a session, which starts when a set number of invited participants have logged in to the system. We recommend particpants use the **Chrome** browser to access the session. Once a session starts, participants are automatically led to complete the scheduled, timed tasks. Input from all group members are synchronized through the progression of the tasks and visible to all members.  
 
 The core software is written in Java using the Spring Framework for the backend and JavaScript for the browser frontend. 
 
-## Tutorial
+# Tutorial
 We will now describe how to conduct a study using POGS.  
 
-### Create Researh Group
+## Create Researh Group
 The first step after [login](https://pogs.info/admin) is to create a **research group**. If you would like to join an existing **research group**, you can [assign that **research group** to you or other users](#assignResearchGroup) who will manage the study.
 
 To create a new **research group** click **Admin** and then **Research groups**. Then, click **Create new Research Group**. Enter a group name and hit **Create Research Group**.
 
 ![Admin menu](images/adminMenu2.png)
 
-### Assign Research Group to User <a id="assignResearchGroup"></a>
+## Assign Research Group to User <a id="assignResearchGroup"></a>
 To assign a **research group** to a certain user, go to **Admin** and then **Users**. Select the user's first name, last name, or email address. It will open **Edit user** page. On this page, under **Research groups**, make sure that the **research group** the **user** should be part of is selected in the right box under **Chosen groups**. Clicking on the name of the **research group** will move the name to the right box. You can undo this action by clicking on the name of the **research group** again. After finishing editing, click **Save user**.
 
 ![research group](images/researchGroup.png)
 
 
-### Study
+## Study
 
 **Study** is a collection of several **sessions**. In some cases, a **study** may involve various conditions (e.g., control condition and experimental conditions), which can be reflected in configurations in the associated **sessions**. For example, if researchers want to vary the availability of communication media across different conditions, they can enable **communication** (i.e., text chat) in one condition and disable it in another condition.  
 
@@ -44,52 +42,53 @@ The **Edit study** page has the following fields:
 
 To save the changes, click **Save study**. Or hit **Cancel** to undo any unsaved changes.
 
-### Task Plugin Configuration<a id="taskPluginConfig"></a>
+## Task Plugin Configuration<a id="taskPluginConfig"></a>
 After setting a **study**, you need to set up **tasks** that will be used for the **study**. A **task** in POGS has a **task plugin** associated with it, and you should create a **task plugin** first before creating a task. **Task plugins** provide ways to customize the **tasks** you want to use in your **study**. Each **task** must use one of the available **task plugins**, but if you want to build your own plugin, you can do so following the [developer manual for task plugins](https://github.com/CCI-MIT/POGS/wiki/Working-with-Plugins). All the **task plugins** can be seen by clicking **Admin** on the top menu bar and then **Task plugins**.
 
 ![Admin menu](images/adminMenu2.png)
 
-Once you click **Task plugins**, you will a list of currently available **task plugins**. See the [developer manual for task plugins] (https://github.com/CCI-MIT/POGS/wiki/Working-with-Plugins) for the detailed descriptions of various **task plugins** and how to develop them. Ideally, you should have a list of tasks you want to run and have decided specific configurations for each task according to your study design prior to this step. 
+Once you click **Task plugins**, you will a list of currently available **task plugins**. See the [section on the type of task plugins](#taskPluginTypes) for the detailed descriptions of various **task plugins**. Ideally, you should have a list of tasks you want to run and have decided specific configurations for each task according to your study design prior to this step. 
 
 When you try to edit a specific configuration, you will see a page like this.
 
 ![Admin menu](images/surveyPlugin.png)
-All plugin configurations will be different, but all of them have the configuration name field as shown in the image above. Remember the name you gave to the configuration as it will be needed when you create a **task**. 
 
-Checking the box for **Use override scripts** will open options to add three types of executable scripts: **Script to run before work**, **Script to run after work**, and **Script to score**. Details on how to create and use these scripts are described in [the developer manual for executable scripts](https://github.com/CCI-MIT/POGS/wiki/Working-with-Executable-Scripts). Briefly speaking, **script to run before work** allows you to incorporate information available at runtime in following tasks (e.g., based on the roster of users, have a task that forces turn taking among users); **script to run after work** allows you to incorporate information available after task execution in following tasks (e.g., adding subject attributes from an earlier survey task to future tasks); and **script to score** allows you to use algorithms to calculate task scores.
+All plugin configurations will be different, but all of them have the configuration name field as shown in the image above. Note that you will need to know this configuration name when you create a **task**. 
+
+Checking the box for **Use override scripts** will open options to add three types of executable scripts: **Script to run before work**, **Script to run after work**, and **Script to score**. Details on how to create and use these scripts are described in the [developer manual for executable scripts](https://github.com/CCI-MIT/POGS/wiki/Working-with-Executable-Scripts). Briefly, a **Script to run before work** allows you to incorporate information available at runtime in subsequent tasks (e.g., based on the roster of users, have a task that forces turn taking among users); a **Script to run after work** allows you to incorporate information available after task execution in following tasks (e.g., adding subject attributes from an earlier survey task to future tasks); and a **Script to score** allows you to use algorithms to score task performance.
 
 **Dictionary** can be specified if you want to use a specific dictionary (a set of keys and values) to score tasks. 
 
 We will now briefly describe several built-in **task plugins** and how to use them. 
 
-### Types of Task Plugins
-* #### Sudoku
+## Types of Task Plugins<a id="taskPluginTypes"></a>
+* ### Sudoku
 This plugin can generate a sudoku puzzle or you may enter numbers on your own to create your own sudoku puzzles. To create a new sudoku puzzle, under **Task Plugins**, click **sudokuPlugin**. Click **Create new configuration**. To let the system auto-generate a sudoku puzzle, select the level of difficulty (easy, medium, hard, or very hard) and hit **Create**. Positive numbers in the cells indicate the numbers that will appear filled or read-only in the actual task during live sessions. For the cells that will appear to be empty or to be filled by participants, enter numbers (answer keys) in negative. These numbers will not appear in the live session but will be used for scoring.
 
  ![Admin menu](images/sudokuCreate.png)
 
-* #### Whack-A-Mole
+* ### Whack-A-Mole
 This plugin can generate a multiplayer whack-a-mole game. To create a new game plugin, under **Task Plugins**, click **wackamolePlugin**. Click **Create new configuration**. You may set the number of rounds, the length of time during which a mole is visible to subjects, the max number of moles at a time, and click delay. 
 
-* ####Typing
+* ### Typing
 Allows subjects to type at the same time, similar to Google Docs.
 
-* #### Typing with colors
+* ### Typing with colors
 Allows subjects to first pick the color they will use.
 
-* #### Equation
+* ### Equation
 Allow users to type equations that comply with the imposed rules, like not allowing or enforcing specific digits.
 
-* #### Memory Grid
+* ### Memory Grid
 A memory game, that first shows the texts to be memorized and then allows users to input the answers in a grid
 
-* #### Minimum effort
+* ### Minimum effort
 A minimum effort game
 
-* #### Survey
+* ### Survey
 A form like survey that can use some variables like the subjects names and tasks names
 
-* #### Survey with two fields
+* ### Survey with two fields
 Allows for one question to have to answer fields that require different subject's answers.
 
 

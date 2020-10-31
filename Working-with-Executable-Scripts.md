@@ -1,6 +1,6 @@
 
 # Executable scripts
-To allow the system's extensibility the Executable Scripts are used.
+
 
 The scripts can be executed in two different places:
 
@@ -12,27 +12,28 @@ The scripts run on the server using [Rhino Engine by Mozilla](https://developer.
 The scripts can be related to different entities:
 
 - Session
-  - Session wide script (Executed on subject's browsers in ALL of the session's workspace pages)
-  - Session Condition script to start perpetual session (Executed on server)
-  - Before session starts (Executed on server)
-  - After session ends (Executed on server)
+  - **Session wide script override** (executed on subject's browsers in **all** of the session's workspace pages)
+  - Session condition script to start perpetual session (executed on server)
+  - **Script that runs before session starts** (executed on server)
+  - **Script that runs after session is done** (executed on server)
 
 - Task
-  - Before task starts
-  - After task ends
-  - Scoring
+  - **Script to run before work**
+  - **Script to run after work**
+  - **Script to score**
+
    
 ## Session scripts
 ### Session wide script
-  It is the only one of the override scripts that runs on the browser. All others run on the server.
-  This is used to provide extensibility on the workspace pages.
-  Ex.: The political polarization needed to change the subject's names and add a 'R' pr 'D' to their display names on all references.
-  This was achieved with the session wide script.
-  There are no special methods to register, the script is executed as is, after the POGS objects are loaded.
-  All items related to the workspace can be retrieved by the global `pogs` object.
-### Before session starts, after session ends
-Both scripts run just like their names say.
-The idea is to change some of the session variables.
+  Session wide script is the only override script that runs on the subject's browser. All others run on the server.
+  Session wide script is used to provide extensibility on the workspace pages.
+  e.g., a researcher wants to change subjects' names and add a prefix or suffix to their display names to signal some individual characteristic throughout the session. 
+  Running a session wide script does not require any special methods to register users. The script is executed as is after POGS objects are loaded. All items related to the workspace can be retrieved by the global `pogs` object.
+  
+### Script that runs before session starts &  Script that runs after session is done
+
+Both scripts run just like their names suggest.
+The main idea is to change some of the session variables.
 It was only used so far to update the final URL using a randomizer.
 
 This is a boilerplate code:
@@ -96,10 +97,10 @@ All task plugins can define their implementations for this plugins following the
 
 But to increase flexibility the same scripts can be overridden by customized versions of the scripts.
 
-Ex.: The researcher wants to change the calculation of the score of the Sudoku game. Instead of having to
+E.g., The researcher wants to change the calculation of the score of the Sudoku game. Instead of having to
 make a new plugin, the researcher can create a taskScore in the platform and override the plugin configuration's default script.
 
-### Task Before Work script
+### Script to run before work
 The ideia for this script is to make new attributes using information that is only available at runtime.
 Ex.: The researcher wants to randomize the order of the subjects and have a turn based approach to solving a problem.
 ```javascript
@@ -125,7 +126,7 @@ The complete list of variables that are processed to save is:
 - `subjectAttributesToAdd` - JSON object of the attributes to add to the subjects.
 - `completedTaskAttributesToAdd` - JSON object of the attributes to add to the completed task attributes.
 
-### Task After Work script
+### Script to run after work
 The idea for this script is to make new subject, or completed task attributes using information that is only available after the task execution.
 Ex.: The researcher wants to add to the subject's attributes his political orientation that was asked in a survey format.
 
@@ -166,7 +167,7 @@ or democrat. And tags the subject by adding a subject attribute to him.
 
 The list of variables is the same as the task before work.
 
-### Task Score script
+### Script to score
 The idea is to have all answers and all task configurations and do the score calculation based on the desired
 algorithm. 
 The following is the full script used to score a Sudoku game.
