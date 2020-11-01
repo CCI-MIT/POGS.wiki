@@ -47,52 +47,68 @@ After setting a **study**, you need to set up **tasks** that will be used for th
 
 ![Admin menu](images/adminMenu2.png)
 
-Once you click **Task plugins**, you will a list of currently available **task plugins**. See the [section on the type of task plugins](#taskPluginTypes) for the detailed descriptions of various **task plugins**. Ideally, you should have a list of tasks you want to run and have decided specific configurations for each task according to your study design prior to this step. 
+Once you click **Task plugins**, you will see a list of currently available **task plugins**. Refer to the [section on the type of task plugins](#taskPluginTypes) for the detailed descriptions of various **task plugins**. Ideally, you should have decided specific configurations for all the tasks of your study prior to this step. 
 
-When you try to edit a specific configuration, you will see a page like this.
+When you try to create a new configuration or edit an existing configuration, you will see a page like this.
 
-![Admin menu](images/surveyPlugin.png)
+![survey plugin](images/surveyPlugin.png)
 
-All plugin configurations will be different, but all of them have the configuration name field as shown in the image above. Note that you will need to know this configuration name when you create a **task**. 
+> *IMPORTANT*: In general, we recommend you create a new **configuration** for your task to avoid editing the existing configurations others may be using. When creating a new **configuration**, you may refer to a sample **configuration** that is similar to the configuration required for your task. If you can use an existing **task plugin configuration** as is, you may not need to create a new configuration. Simply note the configuration name and add it to your task. See the [task section](#task) for more details.
 
-Checking the box for **Use override scripts** will open options to add three types of executable scripts: **Script to run before work**, **Script to run after work**, and **Script to score**. Details on how to create and use these scripts are described in the [developer manual for executable scripts](https://github.com/CCI-MIT/POGS/wiki/Working-with-Executable-Scripts). Briefly, a **Script to run before work** allows you to incorporate information available at runtime in subsequent tasks (e.g., based on the roster of users, have a task that forces turn taking among users); a **Script to run after work** allows you to incorporate information available after task execution in following tasks (e.g., adding subject attributes from an earlier survey task to future tasks); and a **Script to score** allows you to use algorithms to score task performance.
+To create a new **configuration**, first enter a short, descriptive **Configuration name** and have the name noted. You will need this configuration name when you create a **task**. 
 
-**Dictionary** can be specified if you want to use a specific dictionary (a set of keys and values) to score tasks. 
+Checking the box for **Use override scripts** will open options to add three types of **executable scripts**: **Script to run before work**, **Script to run after work**, and **Script to score**. Details on how to create and use these scripts are described in the [developer manual for executable scripts](https://github.com/CCI-MIT/POGS/wiki/Working-with-Executable-Scripts). Briefly, a **Script to run before work** allows you to incorporate information available at runtime in subsequent tasks (e.g., based on the roster of users, have a task that forces turn taking among users); a **Script to run after work** allows you to incorporate information available after task execution in following tasks (e.g., adding subject attributes from an earlier survey task to future tasks); and a **Script to score** allows you to use algorithms to score task performance.
+
+**Dictionary** can be specified if you want to use a dictionary (a set of keys and values) to score tasks. 
 
 We will now briefly describe several built-in **task plugins** and how to use them. 
 
 ## Types of Task Plugins<a id="taskPluginTypes"></a>
-* ### Sudoku
+
+### General Typing (typingEtherpadPlugin)
+This plugin allows a group of participants to type simultaneously, similar to Google Docs. It can be used for tasks that involve collaborative typing, writing, and brainstorming. 
+
+### Specialized Typing (typingInColorsPlugin)
+This plugin is designed to support a special type of typing tasks with more coordination complexity. Specifically, tasks using this plugin populate a passage where words are shown in various colors, require participants to choose one color, and ask them to type in the workspace only the text in their chosen color.
+
+Here's an example of a configuration that a researcher sets in the system:
+
+![typing in colors plugin](images/typingInColors.png)
+
+And participants will see something like this:
+
+![typing in colors subject view](images/typinginColors_subject.png)
+
+### Equation Typing (equationTypingPlugin)
+Allow users to type equations that comply with the imposed rules, like not allowing or enforcing specific digits.
+
+### General Survey
+A form like survey that can use some variables like the subjects names and tasks names
+
+### Specialized Survey (surveyTwoAnswersPlugin)
+Allows for one question to have to answer fields that require different subject's answers.
+
+### Qualtrics Survey Embedding (qualtrixPlugin)
+
+### Memory Game (memoryGridPlugin)
+A memory game, that first shows the texts to be memorized and then allows users to input the answers in a grid
+
+### Sudoku (sudokuPlugin)
 This plugin can generate a sudoku puzzle or you may enter numbers on your own to create your own sudoku puzzles. To create a new sudoku puzzle, under **Task Plugins**, click **sudokuPlugin**. Click **Create new configuration**. To let the system auto-generate a sudoku puzzle, select the level of difficulty (easy, medium, hard, or very hard) and hit **Create**. Positive numbers in the cells indicate the numbers that will appear filled or read-only in the actual task during live sessions. For the cells that will appear to be empty or to be filled by participants, enter numbers (answer keys) in negative. These numbers will not appear in the live session but will be used for scoring.
 
  ![Admin menu](images/sudokuCreate.png)
 
-* ### Whack-A-Mole
+### Whack-A-Mole Game (wackamolePlugin)
 This plugin can generate a multiplayer whack-a-mole game. To create a new game plugin, under **Task Plugins**, click **wackamolePlugin**. Click **Create new configuration**. You may set the number of rounds, the length of time during which a mole is visible to subjects, the max number of moles at a time, and click delay. 
 
-* ### Typing
-Allows subjects to type at the same time, similar to Google Docs.
 
-* ### Typing with colors
-Allows subjects to first pick the color they will use.
-
-* ### Equation
-Allow users to type equations that comply with the imposed rules, like not allowing or enforcing specific digits.
-
-* ### Memory Grid
-A memory game, that first shows the texts to be memorized and then allows users to input the answers in a grid
-
-* ### Minimum effort
+### Minimum Effort Game (minimumEffortPlugin)
 A minimum effort game
 
-* ### Survey
-A form like survey that can use some variables like the subjects names and tasks names
-
-* ### Survey with two fields
-Allows for one question to have to answer fields that require different subject's answers.
 
 
-## Task
+
+## Task <a id="task"></a>
 Creating a task can be divided in may areas:
 ### Basic configuration
 
