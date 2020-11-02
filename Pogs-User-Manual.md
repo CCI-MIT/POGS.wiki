@@ -1,6 +1,7 @@
 This is the user manual for the Platform for Online Group Studies (POGS). The purpose of this document is to give a broad overview of the system and to provide a basic tutorial for users on how to create a study from beginning to end. Here **user** refers to researchers who use this system for administering online laboratory experiments for their research studies (we will use **researchers** and **users** interchangeably). We will use **subjects** or **participants** to refer to individuals who are invited to a session in POGS as part of a research study.
 
 # System Overview
+
 POGS provides a general and flexible framework for conducting online experiments involving synchronous collaboration on a set of tasks by a group of human and non-human agents. The software contains functionality to configure, schedule, run and monitor sessions as well as analyze task performance results. Tasks can be completed sequentially or in parallel, depending on the configuration chosen by the resaercher. The system supports a variety of task types including collaborative typing similar to Google Doc, multi-player games (e.g., sudoku, whac-a-mole, coordination games), multiple-choice tests, and survey. The software also provides a number of communication and collaboration tools, such as a text chat functionality, a to-do list, and a voting tool, which can be configured by the researcher for some or all of the tasks to be administered. POGS is designed to support sophisticated research designs that involve the collection of both individual-level and group-level data. For example, a researcher can administer a pre-test questionnaire (completed independently), a series of interactive group tasks in various types, and a post-test questionnare (completed independently) within a single platform without manually sending participants to different links. 
 
 Participants can join a session hosted on POGS from anywhere as long as they have stable internet connectivity. Participants who sign up for a study usually receive a URL to a session, which starts when a set number of invited participants have logged in to the system. We recommend particpants use the **Chrome** browser to access the session. Once a session starts, participants are automatically led to complete the scheduled, timed tasks. Input from all group members are synchronized through the progression of the tasks and visible to all members.  
@@ -8,9 +9,11 @@ Participants can join a session hosted on POGS from anywhere as long as they hav
 The core software is written in Java using the Spring Framework for the backend and JavaScript for the browser frontend. 
 
 # Tutorial
+
 We will now describe how to conduct a study using POGS.  
 
 ## Create Researh Group
+
 The first step after [login](https://pogs.info/admin) is to create a **research group**. If you would like to join an existing **research group**, you can [assign that **research group** to you or other users](#assignResearchGroup) who will manage the study.
 
 To create a new **research group** click **Admin** and then **Research groups**. Then, click **Create new Research Group**. Enter a group name and hit **Create Research Group**.
@@ -18,6 +21,7 @@ To create a new **research group** click **Admin** and then **Research groups**.
 ![Admin menu](images/adminMenu2.png)
 
 ## Assign Research Group to User <a id="assignResearchGroup"></a>
+
 To assign a **research group** to a certain user, go to **Admin** and then **Users**. Select the user's first name, last name, or email address. It will open **Edit user** page. On this page, under **Research groups**, make sure that the **research group** the **user** should be part of is selected in the right box under **Chosen groups**. Clicking on the name of the **research group** will move the name to the right box. You can undo this action by clicking on the name of the **research group** again. After finishing editing, click **Save user**.
 
 ![research group](images/researchGroup.png)
@@ -43,6 +47,7 @@ The **Edit study** page has the following fields:
 To save the changes, click **Save study**. Or hit **Cancel** to undo any unsaved changes.
 
 ## Task Plugin Configuration<a id="taskPluginConfig"></a>
+
 After setting a **study**, you need to set up **tasks** that will be used for the **study**. A **task** in POGS has a **task plugin** associated with it, and you should create a **task plugin** first before creating a task. **Task plugins** provide ways to customize the **tasks** you want to use in your **study**. Each **task** must use one of the available **task plugins**, but if you want to build your own plugin, you can do so following the [developer manual for task plugins](https://github.com/CCI-MIT/POGS/wiki/Working-with-Plugins). All the **task plugins** can be seen by clicking **Admin** on the top menu bar and then **Task plugins**.
 
 ![Admin menu](images/adminMenu2.png)
@@ -66,50 +71,117 @@ We will now briefly describe several built-in **task plugins** and how to use th
 ## Types of Task Plugins<a id="taskPluginTypes"></a>
 
 ### General Typing (typingEtherpadPlugin)
-This plugin allows a group of participants to type simultaneously, similar to Google Docs. It can be used for tasks that involve collaborative typing, writing, and brainstorming. 
+***typingEtherpadPlugin*** allows a group of participants to type simultaneously, similar to Google Docs. It can be used for tasks that involve collaborative typing, writing, and brainstorming. 
 
 ### Specialized Typing (typingInColorsPlugin)
-This plugin is designed to support a special type of typing tasks with more coordination complexity. Specifically, tasks using this plugin populate a passage where words are shown in various colors, require participants to choose one color, and ask them to type in the workspace only the text in their chosen color.
 
-Here's an example of a configuration that a researcher sets in the system:
+***typingInColorsPlugin*** is designed to support a special type of typing tasks with more coordination complexity. Specifically, it is used for tasks that show passage where words are shown in various colors, require participants to choose one color, and ask them to type in the workspace only the text in their chosen color.
+
+Here's an example of a configuration setting in the system:
 
 ![typing in colors plugin](images/typingInColors.png)
 
-And participants will see something like this:
+Here's what participants see in a live session:
 
 ![typing in colors subject view](images/typinginColors_subject.png)
 
 ### Equation Typing (equationTypingPlugin)
-Allow users to type equations that comply with the imposed rules, like not allowing or enforcing specific digits.
 
-### General Survey
-A form like survey that can use some variables like the subjects names and tasks names
+***equationTypingPlugin*** is designed to support a brainstorming equation task in which participants have to type equations according to certain rules (e.g., equation that sums to 10 using a set of digits). 
+
+Here's what participants see in a live session:
+![equation typing subject view](images/equationIndependent.png)
+
+There are two execution modes in this plugin: **independent** and **interdependent**. The interdependent mode imposes a turn taking rule among participants (one entry by one participant at a time and the turn is randomly assigned) while the independent mode does not impose any restrictions.
+
+
+
+### General Survey (surveyPlugin)
+
+***surveyPlugin*** supports a questionnaire task. Six types of questions can be created using this plugin.
+ 
+* **Introduction**: To add a brief text in the task 
+* **Short answer**: To ask a short open-ended question 
+* **Multiple choice**: To ask a closed-ended multiple choice question
+* **Select**: Similar to the multiple choice type, but choices are presented in a dropdown form.
+* **Checkbox**: To ask a question where multiple options can be checked
+* **Radio table**: To present a table of columns (e.g., statements) and rows (e.g., answer choices). Typically used to present survey scales.  
+
+In addition, you can insert variables to pipe the current session's subject names and task names. 
+
+Currently there are six variables: 
+
+* **${allTeammates}**: To render display names of all teammates
+* **${otherTeammates}**: To render display names of all teammates other than the current subject
+* **${lastTaskName}**: To render the name of the last task
+* **${allTasksNames}**: To render names of all tasks in the session
+* **${otherTasksNames}**: To render names of all tasks other than the current task
+* **${sessionName}**: To render the session suffix.
+
+Here's an example where a researcher used **${otherTeammates}** to use a network-type question:
+
+![survey variables](images/surveyPlugin_var.png)
+
+From the participant's view, all the other group members' names for the current session will be added in separate rows.
 
 ### Specialized Survey (surveyTwoAnswersPlugin)
-Allows for one question to have to answer fields that require different subject's answers.
+
+**surveyTwoAnswersPlugin** is designed specifically to add coordination complexity to group problem solving tasks that use the multiple choice question format. In typical problem solving tasks (e.g., a set of questions with multiple answer options), a question is accompanied with a single answer field. In the task supported by **surveyTwoAnswersPlugin**, a question is followed by two answer fields, each of which must be answered by different individuals. When a user attempts to choose an answer in the first answer field, the second answer field is blocked for this user and it must be answered by another user in the group (see a screenshot of the participant's view).
+
+![survey two answers](images/surveyTwoAnswers.png)
 
 ### Qualtrics Survey Embedding (qualtrixPlugin)
+Using ***qualtrixPlugin***, you can embed a survey made in Qualtrics into a task created in POGS. Note that every task in POGS is timed and we recommend allowing sufficient time to complete the survey.
+ 
+![qualtrics](images/qualtrics.png)
 
 ### Memory Game (memoryGridPlugin)
-A memory game, that first shows the texts to be memorized and then allows users to input the answers in a grid
+
+***memorGridPlugin*** is used to support a game where participants see words randomly popping in an empty grid for a few seconds and disappearing and then, in the next page, get asked to place the words they saw in the correct cell of the grid.
+
+For example, participants see an animation like this,
+
+![memory primer](images/memoryGridMoving.gif)
+
+and then fill the grid in the next page.
+
+![memory task](images/memoryGridMain.png)
+
+The number of rows and columns is configurable. The advanced setting also supports assigning different colors per column and requiring participants to fill only the column of the color they are assigned to. 
+
+![memory task color](images/memoryGridColor.png)
 
 ### Sudoku (sudokuPlugin)
-This plugin can generate a sudoku puzzle or you may enter numbers on your own to create your own sudoku puzzles. To create a new sudoku puzzle, under **Task Plugins**, click **sudokuPlugin**. Click **Create new configuration**. To let the system auto-generate a sudoku puzzle, select the level of difficulty (easy, medium, hard, or very hard) and hit **Create**. Positive numbers in the cells indicate the numbers that will appear filled or read-only in the actual task during live sessions. For the cells that will appear to be empty or to be filled by participants, enter numbers (answer keys) in negative. These numbers will not appear in the live session but will be used for scoring.
 
- ![Admin menu](images/sudokuCreate.png)
+**sudokuPlugin** is used to auto-generate a sudoku puzzle. Alternatively, researchers can create their own sudoku puzzles by entering numbers using this plugin. To let the system auto-generate a sudoku puzzle, select the level of difficulty (easy, medium, hard, or very hard) and hit **Create**. Positive numbers in the cells indicate the numbers that will appear filled or read-only in the actual task during live sessions. For the cells that will appear to be empty or to be filled by participants, enter numbers (answer keys) in negative. These numbers will not appear in the live session but will be used for scoring.
 
+For example, the configuration as below 
+
+ ![sudoku setting](images/sudokuCreate.png)
+ 
+will result in the sudoku puzzle that looks like the following in a live session. 
+ 
+ ![sudoku live](images/sudokuLive_whole.png)
+ 
 ### Whack-A-Mole Game (wackamolePlugin)
-This plugin can generate a multiplayer whack-a-mole game. To create a new game plugin, under **Task Plugins**, click **wackamolePlugin**. Click **Create new configuration**. You may set the number of rounds, the length of time during which a mole is visible to subjects, the max number of moles at a time, and click delay. 
+***wackamolePlugin*** generates a multiplayer whack-a-mole game. In the configuration setting, you may set the number of rounds, the length of time during which a mole is visible to subjects, the max number of moles at a time, and click delay. 
 
+ ![whack a mole live](images/wackamoleLive.png)
 
 ### Minimum Effort Game (minimumEffortPlugin)
-A minimum effort game
+***minimumEffortPlugin*** supports the minimum effort game, which is a coordination game where players simulaneously choose a number that represents their effort. Each player's payoff depends on their own effort level and the smallest effort chosen by the group. 
 
+Participants see a table that describes the payoff rules and are given options to choose. After making the choice, they learn how much they earned from the previous round.
 
+ ![minimum effort live](images/minimumeffortInstructions2.png)
 
 
 ## Task <a id="task"></a>
-Creating a task can be divided in may areas:
+After deciding which **task plugins** to use for your tasks and configuring them, you will create **tasks**. 
+
+Under **Tasks**, click **Create new Task**. You will the **Edit task** page. This page consists of multiple sections: basic, intro, primer, interaction, communication, collaboration, and research groups. We will go through each of these sections below. 
+
+
 ### Basic configuration
 
 - Task name - As the task should be refered to, this will be used in the data exporting
@@ -281,7 +353,7 @@ This page enables the researcher to crate/edit channels similar to group chats t
 
 ![](images/channelSubjectDisplay.png)
 
-This project has been supported by 
+This project has been supported by [ENTER SPONSOR INFORMATION]
 
 Contributors (in an alphabetical order): 
 
@@ -298,4 +370,4 @@ Contributors (in an alphabetical order):
 - Anita Williams Woolley
 - Min Jian Yang
 
-If you have questions, please contact Young Ji Kim (ykim@comm.ucsb.edu).
+If you have any questions about POGS or this manual, please contact Young Ji Kim (ykim@comm.ucsb.edu).
