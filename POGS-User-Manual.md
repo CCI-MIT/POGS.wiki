@@ -12,7 +12,7 @@ The core software is written in Java using the Spring Framework for the backend 
 
 We will now describe how to conduct a study using POGS.  
 
-## Create Researh Group
+## 1. Create a Researh Group
 
 The first step after [login](https://pogs.info/admin) is to create a **research group**. If you would like to join an existing **research group**, you can [assign that **research group** to you or other users](#assignResearchGroup) who will manage the study.
 
@@ -20,14 +20,14 @@ To create a new **research group** click **Admin** and then **Research groups**.
 
 ![Admin menu](images/adminMenu2.png)
 
-## Assign Research Group to User <a id="assignResearchGroup"></a>
+## 2. Assign Users to the Research Group <a id="assignResearchGroup"></a>
 
 To assign a **research group** to a certain user, go to **Admin** and then **Users**. Select the user's first name, last name, or email address. It will open **Edit user** page. On this page, under **Research groups**, make sure that the **research group** the **user** should be part of is selected in the right box under **Chosen groups**. Clicking on the name of the **research group** will move the name to the right box. You can undo this action by clicking on the name of the **research group** again. After finishing editing, click **Save user**.
 
 ![research group](images/researchGroup.png)
 
 
-## Study
+## 3. Create a Study
 
 **Study** is a collection of several **sessions**. In some cases, a **study** may involve various conditions (e.g., control condition and experimental conditions), which can be reflected in configurations in the associated **sessions**. For example, if researchers want to vary the availability of communication media across different conditions, they can enable **communication** (i.e., text chat) in one condition and disable it in another condition.  
 
@@ -46,7 +46,7 @@ The **Edit study** page has the following fields:
 
 To save the changes, click **Save study**. Or hit **Cancel** to undo any unsaved changes.
 
-## Task Plugin Configuration<a id="taskPluginConfig"></a>
+## 4. Set Task Plugin Configurations<a id="taskPluginConfig"></a>
 
 After setting a **study**, you need to set up **tasks** that will be used for the **study**. A **task** in POGS has a **task plugin** associated with it, and you should create a **task plugin** first before creating a task. **Task plugins** provide ways to customize the **tasks** you want to use in your **study**. Each **task** must use one of the available **task plugins**, but if you want to build your own plugin, you can do so following the [developer manual for task plugins](https://github.com/CCI-MIT/POGS/wiki/Working-with-Plugins). All the **task plugins** can be seen by clicking **Admin** on the top menu bar and then **Task plugins**.
 
@@ -68,7 +68,7 @@ Checking the box for **Use override scripts** will open options to add three typ
 
 We will now briefly describe several built-in **task plugins** and how to use them. 
 
-## Types of Task Plugins<a id="taskPluginTypes"></a>
+## 5. Learn the Types of Existing Task Plugins<a id="taskPluginTypes"></a>
 
 ### General Typing (typingEtherpadPlugin)
 ***typingEtherpadPlugin*** allows a group of participants to type simultaneously, similar to Google Docs. It can be used for tasks that involve collaborative typing, writing, and brainstorming. 
@@ -176,7 +176,7 @@ Participants see a table that describes the payoff rules and are given options t
  ![minimum effort live](images/minimumeffortInstructions2.png)
 
 
-## Task <a id="task"></a>
+## 6. Create Tasks <a id="task"></a>
 After deciding which **task plugins** to use for your tasks and configuring them, you will create **tasks**. 
 
 Under **Tasks**, click **Create new Task**. You will the **Edit task** page. This page consists of multiple sections: basic, intro, primer, interaction, communication, collaboration, and research groups. We will go through each of these sections below. 
@@ -245,7 +245,7 @@ This panel allows the researcher to select the research groups this task will be
 
 **Beware that if you do not add at least one research group you belong to, the task will not be accessible to you.**
 
-## Task group <a id="taskGroup"></a>
+## 7. Assign Tasks to a Task Group <a id="taskGroup"></a>
 The task must be grouped together to be used in a session. 
 
 This is done in the edit/create task group [page](http://baphomet2.mit.edu/admin/taskgroups/create).
@@ -259,7 +259,7 @@ You must either create/save the task group for the changes to be saved.
 
 ![](images/taskGroup.png)
 
-## Session
+## 8. Create a Session
 With all the previous steps you should be able to create a new session for your study. Remember that you can always reuse tasks configurations, tasks, and task groups from previously created ones.
 To create or edit a sesion you must first go into the study page in which you would like to create the session.And then click in the session name or in the **Create new session** button.
 
@@ -353,9 +353,12 @@ This page enables the researcher to crate/edit channels similar to group chats t
 
 ![](images/channelSubjectDisplay.png)
 
-This project has been supported by [ENTER SPONSOR INFORMATION]
+## 9. Run a Live Session
 
-Contributors (in an alphabetical order): 
+
+### This project has been supported by [ENTER SPONSOR INFORMATION]
+
+### Contributors (in an alphabetical order): 
 
 - Johannes Bachhuber
 - Carlos Botelho
