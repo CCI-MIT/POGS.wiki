@@ -179,71 +179,79 @@ Participants see a table that describes the payoff rules and are given options t
 ## 6. Create Tasks <a id="task"></a>
 After deciding which **task plugins** to use for your tasks and configuring them, you will create **tasks**. 
 
-Under **Tasks**, click **Create new Task**. You will the **Edit task** page. This page consists of multiple sections: basic, intro, primer, interaction, communication, collaboration, and research groups. We will go through each of these sections below. 
+Under **Tasks**, click **Create new Task**. You will see the **Edit task** page. This page consists of multiple sections: basic, pages (intro, primer, interaction), communication, collaboration, and research groups. We will go through each of these sections below. 
 
 
-### Basic configuration
+### Basic
 
-- Task name - As the task should be refered to, this will be used in the data exporting
-- Task plugin type - The plugin that is task will be using.
-- Task plugin configuration - The configuration name created in the task plugin configuration step. The list will be filtered after selecting the task plugin type to show only the ones that belong to that task plugin.
-- Solo task - This will make this task execution be in solo mode. All subjects will see the task but it won't be shared between them, each subject will have their results saved separatedly.
-- Should score - This will run the task scoring algorithm after the task execution. The task plugin has the implementation logic for the scoring, and the data should be saved in the [task plugin configuration step](#taskPluginConfig)
+- **Task Name**: Add a descriptive task name. This name is used in the data export files.
+- **Task Plugin Type**: Add the task plugin type you will be using for this task. E.g., surveyPlugin
+- **Task Plugin Configuration**: Add the name of the task plugin configuration you created in the previous step. The dropdown list will be filtered after selecting the task plugin type to show only the configurations that belong to the chosen task plugin type.
+- **Solo Task**: Checking this option will make the current task executed in a solo mode (i.e., a single individual works alone). All members of the current session will perform the current task simultaneously but they will not see other members' work. Each partcipant's work is saved separatedly.
+- **Should Score**: Checking this option will run a task scoring algorithm after the task has been completed. The task scoring algorithm must be set in the [task plugin configuration step](#taskPluginConfig).
 
 ![Admin menu](images/editTaskBasic.png)
 
 ### Pages
-As discussed in the task page flow [section](#taskPageFlow), there are pages that the task can use:
+A researcher can use up to three browser pages in sequence to construct a **task**: **Intro**, **Primer**, and **Interaction**. 
 
-- **Intro page enabled** - Intro is a page to display information to help the subjects in doing the task itself. Ex.: Please fill all the squares with the appropriate answer for the sudoku game.
-    - **Intro time** is the ammount of seconds this page will be displayed, before redirecting the subject to another page. 
-    - **Intro text** is the content to be displayed to the subjects.
-- **Primer page enabled**- Primer is a page to display data related to the task. Memory tasks usually use this page to display images or words to be memorized. 
-    - **Primer time** is the ammount of seconds this page will be displayed, before redirecting the subject to another page. 
-    - **Primer text** is the content to be displayed to the subjects.
-    - **Primer video should autoplay muted** this is only used if there is a video embeded in the primer's content, and the researcher wants it to be auto played in sync at page load, because of Youtube's restriction this can only work if the sound is muted.
-- Interaction page - This page is mandatory, it is where the task plugin will run and where the task will be executed.
-    - **Interaction time** is the ammount of seconds this task will allow users to work on before redirecting it to another task.
-    - **Interaction widget enabled** if set to true will display the contents of the next field **Interaction text** on a left side panel, on the task work page.
-    - **Interaction text** content to be displayed to the subjects.
+- **Intro**: It is an optional page to display task instructions.
+	- **Intro Page Enabled**: Check this box to enable the **Intro** page.
+    - **Intro Text**: Add content of the **Intro** page.
+    - **Intro Time**: Add duration of the **Intro** page in seconds. 
 
-![Task primer edit](images/taskPrimerEdit.png)
+
+- **Primer**: It is an optional page to display task instructions or task stimuli. If both **Intro** and **Primer** are enabled, **Primer** follows **Intro**. Tasks using ***memoryGridPlugin*** use a **Primer** page to display the grid of words to be recalled. **Primer** is also useful for breaking up long instructions into two sequential screens (e.g.,the first part in **Intro** and the second part in **Primer**)
+   - **Primer Enabled**: Check this box to enable the **Primer** page. 
+    - **Primer Text**: Add content of the **Primer** page.
+    - **Primer Time**: Add duration of the **Primer** page in seconds. 
+    - **Primer Video Should Autoplay Muted**: Check this box if there is a Youtube video embedded in the **Primer** page and you want it to be auto played in sync at page load. The autoplay only works if sound is muted due to restrictions on Youtube. 
+
+- **Interaction**: The **interaction** page is mandatory. It is where the **task plugin** will run and where the actual **task** will be executed.
+    - **Interaction Time**: Add duration of the **Interaction** page page in seconds. 
+    - **Interaction Widget Enabled**: If checked, you can add some content (e.g., reminder of the task instructions) in **Interaction Text** which will be displayed on the left side panel of the main task work page (see a screenshot below).
+
+ 
+![task interaction live](images/taskInteractionLive.png)
 
 ### Communication
-The communication configuration can be set to allow users to use different communcation methods.
+The communication configuration can be set to allow users to communicate with their teammates during the current task. If the communication feature is enabled, in a live session, the main task work page features a chat window on the right side panel (see the image above and notice the "**Group chat**" box).
 
-The four types of communication:
+The configuration set at the **task** level will override the [**session**](#session)-wide communication configuration. For example, if the chat functionality is not set for the overall session but is enabled for a certain task, participants can use the chat feature for that task but not for the other tasks. You may also set different communication methods for different tasks to vary the communication methods across tasks.
 
-- **No chat** - No communication will be allowed.
-- **Group chat channel - no constraint** - A group chat panel will enable users to send messages in broadcast to everyone in the same session he is in.
-- **Matrix chat constraint** - the chat widget will allow subject that have permissions to communicate based on a communicatio matrix that will be defined in the session configuration section, this matrix defines not only the other subjects but also sub channels that the user may belong to, these channels behave just like the group chat.
-- **Dyadic communication constraint.** This constraint will only allow billateral communication after a process of request chat - approval response is done. Subject ***A*** will send a chat request to subject ***B**. Subject ***B*** approves and then their private message panel allow them to exchange messages. Once one of the two click the **Close communication** button the chat ends on both sides, like a phone call would.
-![](images/taskCommunication.png)
+The system supports four types of communication:
 
-The system can also send messages automatically, following a script.
-The **Chat script** field can be set to the desired script, which can be created at the **Chat script** item in the **Admin** menu.
+![task communication](images/taskCommunication.png)
 
-Important disclaimers
+- **No Chat**: Communication among participants is *not* allowed. Participants will not be able to see the **Group chat** panel in the main task page.
+- **Group Chat Channel - No Constraint**: The **Group chat** panel will enable participants to send messages to everyone (broadcast) who is in the current task.
+- **Matrix Chat - Constraint: matrix**: The **Group chat** widget will allow participants to only communicate with certain teammates. The permission to communicate with whom is defined using **Communication matrix constraint** during the [**session**](#session) configuration step. 
+- **Dyadic Communication - Constraint telephone system**: If selected, only a single one-on-one chat at a time (exclusive dyadic communication) is allowed like a telephone call. That is, in a group of four subjects (A, B, C, D), while A and B are chatting, they will not be able to chat with anyone else. In the meantime, C and D are allowed to talk to each other. To initiate a dyadic chat, A should send a chat request to B. When B approves, their private message panel opens up allowing them to exchange messages. Once one of them clicks the **Close communication** button, the chat ends on both sides similar to a phone call.
 
-Obs1:If the task is set to solo, any chat configuration wont allow any communication because the only subject on that task is the current solo subject. It is advised to set the communication to **No chat**
+	#### Chat script
+The system can also send messages automatically posing as a bot, following a script. You will have to have a script created and ready using **Chat Scripts** under the **Admin** dropdown menu. You can then add the script to the **Chat script** field in the current task. 
+
+**IMPORTANT**: If the task is set as a **Solo Task**, the **Group chat** panel will not be shown thus not allowing any communication. We recommend you set the communication configuration to **No Chat** to avoid confusion.
 
 ### Collaboration
 
-The collaboration configurations can enable widgets that are handy helpers to organize and divide work among the subjects. These tools are only used by the subjects themselves, the researcher can only enable/disable them.
-
-- **Todo list** - this enable the subjects to create todo items, that can be self assigned/unnassigned, marked/umarked as done.
-- **Voting poll widget** - this enable the subjects to create voting polls with different options that the subjects can vote one. Each subject can select only one option for each poll.
-- **Collaboration feedback widget** - this enables a graph bar (sum to 100%) to display each subject contribuition to the task at hand. This is a quantitative display of work between the subjects.
+The collaboration configurations enable widgets that support collaboration among group members. 
 
 ![](images/taskCollaboration.png)
 
+- **Collaboration Todo List Enabled**: Checking this enables the participants to create items for a to-do list, which can be assigned to other group members, self assigned, or unassigned. Participants can also mark or unmark as done. 
+- **Collaboration Voting Poll Widget Enabled**: Checking this enables the participants to create a voting poll with different decision options, which members can vote for. Each participant can select only one option for each poll.
+- **Collaboration Feedback Widget Enabled**: Checking this enables an animated graph bar (sum to 100%) that displays each member's quantitative contribuition to the task, which gets updated nearly real time. 
+
 
 ###Research group
-This panel allows the researcher to select the research groups this task will be available to.
+You will now select the research groups the current task will be available to. 
 
 ![](images/taskResearchGroup.png)
 
-**Beware that if you do not add at least one research group you belong to, the task will not be accessible to you.**
+Under **Available groups**, click on the name of the **research group** that should have permission to the current task. Then, check if the selected group has been moved to the right box under **Chosen groups**. You can undo this action by clicking on the name of the research group again. 
+
+**IMPORTANT**: Be sure to add at least one **research group** you belong to. Otherwise, you will not be able to access the current task. 
 
 ## 7. Assign Tasks to a Task Group <a id="taskGroup"></a>
 The task must be grouped together to be used in a session. 
@@ -259,7 +267,8 @@ You must either create/save the task group for the changes to be saved.
 
 ![](images/taskGroup.png)
 
-## 8. Create a Session
+## 8. Create a Session <a id="session"></a>
+
 With all the previous steps you should be able to create a new session for your study. Remember that you can always reuse tasks configurations, tasks, and task groups from previously created ones.
 To create or edit a sesion you must first go into the study page in which you would like to create the session.And then click in the session name or in the **Create new session** button.
 
@@ -356,7 +365,10 @@ This page enables the researcher to crate/edit channels similar to group chats t
 ## 9. Run a Live Session
 
 
-### This project has been supported by [ENTER SPONSOR INFORMATION]
+## Project Information
+
+### Sponsorship
+This project has been supported by [ENTER SPONSOR INFORMATION].
 
 ### Contributors (in an alphabetical order): 
 
