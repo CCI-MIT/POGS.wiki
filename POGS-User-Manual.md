@@ -244,7 +244,8 @@ The collaboration configurations enable widgets that support collaboration among
 - **Collaboration Feedback Widget Enabled**: Checking this enables an animated graph bar (sum to 100%) that displays each member's quantitative contribuition to the task, which gets updated nearly real time. 
 
 
-###Research group
+### Research Group
+
 You will now select the research groups the current task will be available to. 
 
 ![](images/taskResearchGroup.png)
