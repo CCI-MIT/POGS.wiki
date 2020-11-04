@@ -12,6 +12,6 @@ We recommend reading this documentation in the following order:
 
 If you want to only install POGS without configuring your development environment, you can follow the quick start guide in `README.md`.
 
-For instructions on how to use and navigate the platform, please see [User Manual](https://github.com/CCI-MIT/POGS/wiki/Pogs-User-Manual)
+For instructions on how to use and navigate the platform, please see [User Manual](https://github.com/CCI-MIT/POGS/wiki/Pogs-User-Manual).
 
 
