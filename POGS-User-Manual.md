@@ -231,7 +231,7 @@ The system supports four types of communication:
 	#### Chat script
 The system can also send messages automatically posing as a bot, following a script. You will have to have a script created and ready using **Chat Scripts** under the **Admin** dropdown menu. You can then add the script to the **Chat script** field in the current task. 
 
-	> *IMPORTANT*: If the task is set as a **Solo Task**, the **Group chat** panel will not be shown, thus not allowing any communication. We recommend you set the communication configuration to **No Chat** to avoid confusion.
+> *IMPORTANT*: If the task is set as a **Solo Task**, the **Group chat** panel will not be shown, thus not allowing any communication. We recommend you set the communication configuration to **No Chat** to avoid confusion.
 
 ### Collaboration
 
