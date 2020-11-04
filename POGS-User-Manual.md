@@ -231,7 +231,7 @@ The system supports four types of communication:
 	#### Chat script
 The system can also send messages automatically posing as a bot, following a script. You will have to have a script created and ready using **Chat Scripts** under the **Admin** dropdown menu. You can then add the script to the **Chat script** field in the current task. 
 
-**IMPORTANT**: If the task is set as a **Solo Task**, the **Group chat** panel will not be shown, thus not allowing any communication. We recommend you set the communication configuration to **No Chat** to avoid confusion.
+	> *IMPORTANT*: If the task is set as a **Solo Task**, the **Group chat** panel will not be shown, thus not allowing any communication. We recommend you set the communication configuration to **No Chat** to avoid confusion.
 
 ### Collaboration
 
@@ -252,7 +252,7 @@ You will now select the research groups to whom the current task will be availab
 
 Under **Available groups**, click on the name of the **research group** that should have permission to the current task. Then, check if the selected group has been moved to the right box under **Chosen groups**. You can undo this action by clicking on the name of the research group again. 
 
-**IMPORTANT**: Be sure to add at least one **research group** to which you belong. Otherwise, you will not be able to access the current task. 
+> *IMPORTANT*: Be sure to add at least one **research group** to which you belong. Otherwise, you will not be able to access the current task. 
 
 ## 7. Assign Tasks to a Task Group <a id="taskGroup"></a>
 The task must be grouped together to be used in a session. 
