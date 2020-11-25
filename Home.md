@@ -1,4 +1,4 @@
-Welcome to the The Platform for Online Group Studies (POGS) wiki!
+Welcome to the The **Platform for Online Group Studies (POGS)** wiki!
 
 Here you can find useful information and resources regarding the usage and the development of the POGS platform.
 
@@ -12,6 +12,14 @@ We recommend reading this documentation in the following order:
 
 If you want to only install POGS without configuring your development environment, you can follow the quick start guide in `README.md`.
 
-For instructions on how to use and navigate the platform, please see [User Manual](https://github.com/CCI-MIT/POGS/wiki/Pogs-User-Manual).
+For instructions on how to use and navigate the platform, please see [User Manual](https://github.com/CCI-MIT/POGS/wiki/Platform-for-Online-Group-Studies-%28POGS%29-User-Manual).
 
+### Citation
+
+To cite POGS, please use the following citation:
+
+
+Kim, Y. J., Bachhuber, J., Botelho, C., Friedkin, N., Kim, Y., Malone, T. W., Patil, A., Ramamoorthy, S. M., Singh, A., Upadhyaya, C., Woolley, A. W., & Yang, M. J. (2020). *Platform for Online Group Studies (POGS) User Manual.* https://github.com/CCI-MIT/POGS/wiki/Platform-for-Online-Group-Studies-%28POGS%29-User-Manual 
+
+*Author Note*: Young Ji Kim drafted most of the user manual, and questions about POGS or the user manual can be sent to ykim@comm.ucsb.edu. Other contributors are listed in alphabetical order. 
 

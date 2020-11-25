@@ -371,7 +371,7 @@ This page enables the researcher to crate/edit channels similar to group chats t
 ### Sponsorship
 This project has been supported by the U.S. Army Research Laboratory and the U.S. Army Research Office under grant number W911NF-15-1-0577. 
 
-### Contributors: 
+### Contributors 
 
 - Young Ji Kim (ykim@comm.ucsb.edu)
 - Johannes Bachhuber
@@ -386,7 +386,10 @@ This project has been supported by the U.S. Army Research Laboratory and the U.S
 - Anita Williams Woolley
 - Min Jian Yang
 
-Contributor Note: Young Ji Kim wrote most of the manual, and questions about POGS or the manual can be sent to ykim@comm.ucsb.edu. Other contributors are listed in an alphabetical order. 
+*Author Note*: Young Ji Kim drafted most of the user manual, and questions about POGS or the user manual can be sent to ykim@comm.ucsb.edu. Other contributors are listed in alphabetical order. 
 
-If you would like to cite POGS, please use the following citation:
+### Citation 
+
+To cite POGS, please use the following citation:
+
 Kim, Y. J., Bachhuber, J., Botelho, C., Friedkin, N., Kim, Y., Malone, T. W., Patil, A., Ramamoorthy, S. M., Singh, A., Upadhyaya, C., Woolley, A. W., & Yang, M. J. (2020). *Platform for Online Group Studies (POGS) User Manual.* https://github.com/CCI-MIT/POGS/wiki/Platform-for-Online-Group-Studies-%28POGS%29-User-Manual 
