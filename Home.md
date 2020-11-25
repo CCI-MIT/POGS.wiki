@@ -6,7 +6,7 @@ POGS provides a platform for researchers to run online experiments with human su
 
 We recommend reading this documentation in the following order:
 
-* [User Manual](https://github.com/CCI-MIT/POGS/wiki/Pogs-User-Manual) 
+* [User Manual](https://github.com/CCI-MIT/POGS/wiki/Platform-for-Online-Group-Studies-%28POGS%29-User-Manual) 
 * [POGS Architecture](https://github.com/CCI-MIT/POGS/wiki/POGS-Architecture)
 * [Development Environment Setup](https://github.com/CCI-MIT/POGS/wiki/Development-Environment-Setup)
 
