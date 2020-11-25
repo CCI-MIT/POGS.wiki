@@ -1,5 +1,5 @@
 * [[Home]]
-* [[POGS User Manual]]
+* [[Platform for Online Group Studies (POGS) User Manual]]
 * **Setup**
    * [[Development Environment (Linux/Mac)|Development Environment Setup]]
    * [[Windows Setup|Development Environment Setup Windows]]
