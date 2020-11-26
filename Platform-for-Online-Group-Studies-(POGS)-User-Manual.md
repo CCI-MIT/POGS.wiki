@@ -255,18 +255,19 @@ Under **Available groups**, click on the name of the **research group** that sho
 > *IMPORTANT*: Be sure to add at least one **research group** to which you belong. Otherwise, you will not be able to access the current task. 
 
 ## 7. Assign Tasks to a Task Group <a id="taskGroup"></a>
-The task must be grouped together to be used in a session. 
+To use tasks in a session, you must group and assign them to a specific **task group**. When you [create a session](#session), you will be required to add task group(s) to the session. The term **task group** is a bit of a misnomer as you may add a single task or multiple tasks to a task group; however, you MUST create a task group as you can only add task groups, not tasks, to the session. 
 
-This is done in the edit/create task group [page](http://baphomet2.mit.edu/admin/taskgroups/create).
-
-- **Task group name** - is the name by which this group will be refered to. This name will appear on the session configuration screen.
-- **Add task to task group** - this button adds (appends) the currently selected task to the task group.
-- **Trash icon** - removes the selected task from the task group
-- **Drag and dropping** - Tasks can be drag & dropped to change their order of execution. The number before the task name indicates the order of execution of each task.
-
-You must either create/save the task group for the changes to be saved.
+To create a new task group, go to **Task groups** on the top menu and then click **Create new Task Group** on the upper right corner. To edit an existing task group, click the task group's name under **Task Group Name**. Either way, you will see the edit page that looks like this. 
 
 ![](images/taskGroup.png)
+
+- **Task Group Name**: Add a name (ideally, a meaningful and intuitive one) for the task group. This name will appear in the configuration step when you [create a session](#session).
+- **Add task to task group**: Select a task from the dropdown list and then click this button. You will see the selected task now added to the task group.
+- Clicking the **trash icon** that appears next to the selected task removes the task from the task group. 
+- You may drag and drop tasks to **change the order of tasks**. The number before the task name indicates when the task appears relative to other tasks.
+- Make sure that the **research group** who owns this task group is selected in the right box under **Chosen groups**.
+- Click **Create task group** to save changes. 
+
 
 ## 8. Create a Session <a id="session"></a>
 
@@ -373,18 +374,18 @@ This project has been supported by the U.S. Army Research Laboratory and the U.S
 
 ### Contributors 
 
-- Young Ji Kim (ykim@comm.ucsb.edu)
-- Johannes Bachhuber
-- Carlos Botelho
-- Noah Friedkin
-- Yeonjeong Kim
-- Thomas W. Malone
-- Ashwini Patil
-- Santha Meena Ramamoorthy
-- Ambuj Singh
-- Chandana Upadhyaya
-- Anita Williams Woolley
-- Min Jian Yang
+- [Young Ji Kim](https://www.comm.ucsb.edu/people/young-ji-kim) (ykim@comm.ucsb.edu)
+- [Johannes Bachhuber](https://www.linkedin.com/in/johannes-bachhuber-7a56a785/?originalSubdomain=de)
+- [Carlos Botelho](https://www.linkedin.com/in/carlosbpf/?originalSubdomain=br)
+- [Noah Friedkin](http://friedkin.faculty.soc.ucsb.edu/)
+- [Yeonjeong Kim](http://www.yeonjeongkim.net/)
+- [Thomas W. Malone](https://cci.mit.edu/malone/)
+- [Ashwini Patil](https://www.linkedin.com/in/ashwini-c-patil/)
+- [Santha Meena Ramamoorthy](https://www.linkedin.com/in/santhameena/)
+- [Ambuj Singh](https://sites.cs.ucsb.edu/~ambuj/)
+- [Chandana Upadhyaya](https://www.linkedin.com/in/chandana22/)
+- [Anita Williams Woolley](https://anitawoolley.com/)
+- [Min Jian Yang](https://iea.ece.ucsb.edu/people/minjian-yang)
 
 *Author Note*: Young Ji Kim drafted most of the user manual, and questions about POGS or the user manual can be sent to ykim@comm.ucsb.edu. Other contributors are listed in alphabetical order. 
 
