@@ -1,6 +1,37 @@
-This document aims to give a broad overview of the Platform for Online Group Studies (POGS) and provide a basic tutorial for users on how to create a study from beginning to end. Here **users** refers to researchers who use this system for administering online laboratory experiments for their research studies (we will use **researchers** and **users** interchangeably). We will use **subjects** or **participants** to refer to individuals invited to a session in POGS as part of a research study.
+# About POGS 
 
-# System Overview
+The Platform for Online Group Studies (POGS) is a tool for developing and conducting online experiments involving group collaboration. It allows researchers to easily design various types of tasks, manipulate group communication structures, and support group processes with collaboration tools and bots. Researchers can run a set of tasks in various configurations and collect individual- and group-level data simultaneously within a single platform. Sessions created using POGS can be easily accessed via a web browser, allowing researchers to recruit a diverse pool of participants. 
+
+The development of POGS has been supported by the U.S. Army Research Laboratory and the U.S. Army Research Office under grant number W911NF-15-1-0577. 
+
+### Contributors 
+
+- [Young Ji Kim](https://www.comm.ucsb.edu/people/young-ji-kim) (ykim@comm.ucsb.edu)
+- [Johannes Bachhuber](https://www.linkedin.com/in/johannes-bachhuber-7a56a785/?originalSubdomain=de)
+- [Carlos Botelho](https://www.linkedin.com/in/carlosbpf/?originalSubdomain=br)
+- [Noah Friedkin](http://friedkin.faculty.soc.ucsb.edu/)
+- [Yeonjeong Kim](http://www.yeonjeongkim.net/)
+- [Thomas W. Malone](https://cci.mit.edu/malone/)
+- [Ashwini Patil](https://www.linkedin.com/in/ashwini-c-patil/)
+- [Santha Meena Ramamoorthy](https://www.linkedin.com/in/santhameena/)
+- [Ambuj Singh](https://sites.cs.ucsb.edu/~ambuj/)
+- [Chandana Upadhyaya](https://www.linkedin.com/in/chandana22/)
+- [Anita Williams Woolley](https://anitawoolley.com/)
+- [Min Jian Yang](https://iea.ece.ucsb.edu/people/minjian-yang)
+
+*Author Note*: Young Ji Kim drafted most of the user manual, and questions about POGS or the user manual can be sent to ykim@comm.ucsb.edu. Other contributors are listed in alphabetical order. 
+
+### Citation 
+
+To cite POGS, please use the following:
+
+> Kim, Y. J., Bachhuber, J., Botelho, C., Friedkin, N., Kim, Y., Malone, T. W., Patil, A., Ramamoorthy, S. M., Singh, A., Upadhyaya, C., Woolley, A. W., & Yang, M. J. (2020). *Platform for Online Group Studies (POGS) User Manual.* https://github.com/CCI-MIT/POGS/wiki/Platform-for-Online-Group-Studies-%28POGS%29-User-Manual 
+
+# About This Manual
+
+This document aims to give a broad [overview of POGS](#systemOverview) and provide a basic [tutorial](#tutorial) for users on how to create a study from beginning to end. Here **users** refers to researchers who use this system for administering online laboratory experiments for their research studies (we will use **researchers** and **users** interchangeably). We will use **subjects** or **participants** to refer to individuals invited to a session in POGS as part of a research study.
+
+# System Overview <a id="systemOverview"></a>
 
 POGS provides a general and flexible framework for conducting online experiments involving synchronous collaboration on a set of tasks by a group of humans and non-human agents. The software contains functionality to configure, schedule, run, and monitor sessions, and analyze task performance results. Participants can complete multiple tasks sequentially or simultaneously, depending on the configuration chosen by the researcher. The system supports various task types, including collaborative typing similar to Google Doc, multi-player games (e.g., sudoku, whac-a-mole, coordination games), multiple-choice tests, and survey. The software also provides several communication and collaboration tools, such as a text chat functionality, a to-do list, and a voting tool, configured by the researcher for some or all of the tasks to be administered. POGS is designed to support sophisticated research designs that involve the collection of both individual-level and group-level data. For example, a researcher can administer a pre-test questionnaire (completed independently), a series of interactive group tasks in various types, and a post-test questionnaire (completed independently) within a single platform without manually sending participants to different links. 
 
@@ -8,7 +39,7 @@ Participants can join a session hosted on POGS from anywhere as long as they hav
 
 The core software is written in Java using the Spring Framework for the backend and JavaScript for the browser frontend. 
 
-# Tutorial
+# Tutorial <a id="tutorial"></a>
 
 We will now describe how to conduct a study using POGS.  
 
@@ -367,30 +398,3 @@ This page enables the researcher to crate/edit channels similar to group chats t
 ## 9. Run a Live Session
 
 
-## Project Information
-
-### Sponsorship
-This project has been supported by the U.S. Army Research Laboratory and the U.S. Army Research Office under grant number W911NF-15-1-0577. 
-
-### Contributors 
-
-- [Young Ji Kim](https://www.comm.ucsb.edu/people/young-ji-kim) (ykim@comm.ucsb.edu)
-- [Johannes Bachhuber](https://www.linkedin.com/in/johannes-bachhuber-7a56a785/?originalSubdomain=de)
-- [Carlos Botelho](https://www.linkedin.com/in/carlosbpf/?originalSubdomain=br)
-- [Noah Friedkin](http://friedkin.faculty.soc.ucsb.edu/)
-- [Yeonjeong Kim](http://www.yeonjeongkim.net/)
-- [Thomas W. Malone](https://cci.mit.edu/malone/)
-- [Ashwini Patil](https://www.linkedin.com/in/ashwini-c-patil/)
-- [Santha Meena Ramamoorthy](https://www.linkedin.com/in/santhameena/)
-- [Ambuj Singh](https://sites.cs.ucsb.edu/~ambuj/)
-- [Chandana Upadhyaya](https://www.linkedin.com/in/chandana22/)
-- [Anita Williams Woolley](https://anitawoolley.com/)
-- [Min Jian Yang](https://iea.ece.ucsb.edu/people/minjian-yang)
-
-*Author Note*: Young Ji Kim drafted most of the user manual, and questions about POGS or the user manual can be sent to ykim@comm.ucsb.edu. Other contributors are listed in alphabetical order. 
-
-### Citation 
-
-To cite POGS, please use the following citation:
-
-Kim, Y. J., Bachhuber, J., Botelho, C., Friedkin, N., Kim, Y., Malone, T. W., Patil, A., Ramamoorthy, S. M., Singh, A., Upadhyaya, C., Woolley, A. W., & Yang, M. J. (2020). *Platform for Online Group Studies (POGS) User Manual.* https://github.com/CCI-MIT/POGS/wiki/Platform-for-Online-Group-Studies-%28POGS%29-User-Manual 
