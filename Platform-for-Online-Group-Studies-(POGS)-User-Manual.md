@@ -58,7 +58,7 @@ We will now describe how to conduct a study using POGS.
 
 
 
-## 1. Create a Research Group <a id=createResearchGroup"></a>
+## 1. Create a Research Group <a id="createResearchGroup"></a>
 
 The first step after [login](https://pogs.info/admin) is to create a **research group**. If you would like to join an existing **research group**, you can [assign that **research group** to you or other users](#assignResearchGroup) who will manage the study.
 
