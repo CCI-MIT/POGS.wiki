@@ -43,7 +43,22 @@ The core software is written in Java using the Spring Framework for the backend 
 
 We will now describe how to conduct a study using POGS.  
 
-## 1. Create a Research Group
+### Table of Contents
+
+1. [Create a Research Group](#createResearchGroup)
+2. [Assign Users to the Research Group](#assignResearchGroup)
+3. [Create a Study](#createStudy)
+4. [Set Task Plugin Configurations](#taskPluginConfig)
+5. [earn the Types of Existing Task Plugins](#taskPluginTypes)
+6. [Create Tasks](#task)
+7. [Assign Tasks to a Task Group](#taskGroup)
+8. [Create a Session](#session)
+9. [Run a Live Session](#runLiveSession)
+
+
+
+
+## 1. Create a Research Group <a id=createResearchGroup"></a>
 
 The first step after [login](https://pogs.info/admin) is to create a **research group**. If you would like to join an existing **research group**, you can [assign that **research group** to you or other users](#assignResearchGroup) who will manage the study.
 
@@ -58,7 +73,7 @@ To assign a **research group** to a particular user, go to **Admin** and then **
 ![research group](images/researchGroup.png)
 
 
-## 3. Create a Study
+## 3. Create a Study <a id="createStudy"></a>
 
 **Study** is a collection of several **sessions**. In some cases, a **study** may involve various conditions (e.g., control condition and experimental conditions), which can be reflected in configurations in the associated **sessions**. For example, suppose researchers want to vary the availability of communication media across different conditions. In that case, they can enable **communication** (i.e., text chat) in one condition and disable it in another condition.  
 
@@ -395,6 +410,6 @@ This page enables the researcher to crate/edit channels similar to group chats t
 
 ![](images/channelSubjectDisplay.png)
 
-## 9. Run a Live Session
+## 9. Run a Live Session <a id="runLiveSession"></a>
 
 
