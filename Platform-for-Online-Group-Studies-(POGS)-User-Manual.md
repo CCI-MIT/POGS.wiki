@@ -49,7 +49,7 @@ We will now describe how to conduct a study using POGS.
 2. [Assign Users to the Research Group](#assignResearchGroup)
 3. [Create a Study](#createStudy)
 4. [Set Task Plugin Configurations](#taskPluginConfig)
-5. [earn the Types of Existing Task Plugins](#taskPluginTypes)
+5. [Learn the Types of Existing Task Plugins](#taskPluginTypes)
 6. [Create Tasks](#task)
 7. [Assign Tasks to a Task Group](#taskGroup)
 8. [Create a Session](#session)
