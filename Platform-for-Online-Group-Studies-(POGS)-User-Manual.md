@@ -33,15 +33,15 @@ This document aims to give a broad [overview of POGS](#systemOverview) and provi
 
 # System Overview <a id="systemOverview"></a>
 
-POGS provides a general and flexible framework for conducting online experiments involving synchronous collaboration on a set of tasks by a group of humans and non-human agents. The software contains functionality to configure, schedule, run, and monitor sessions, and analyze task performance results. Participants can complete multiple tasks sequentially or simultaneously, depending on the configuration chosen by the researcher. The system supports various task types, including collaborative typing similar to Google Doc, multi-player games (e.g., sudoku, whac-a-mole, coordination games), multiple-choice tests, and survey. The software also provides several communication and collaboration tools, such as a text chat functionality, a to-do list, and a voting tool, configured by the researcher for some or all of the tasks to be administered. POGS is designed to support sophisticated research designs that involve the collection of both individual-level and group-level data. For example, a researcher can administer a pre-test questionnaire (completed independently), a series of interactive group tasks in various types, and a post-test questionnaire (completed independently) within a single platform without manually sending participants to different links. 
+POGS provides a general and flexible framework for conducting online experiments involving synchronous collaboration on a set of tasks by a group of humans and non-human agents. The software contains functionality to configure, schedule, run, and monitor sessions, and analyze task performance results. Participants can complete multiple tasks sequentially or simultaneously, depending on the configuration chosen by the researcher. The system supports various task types, including collaborative typing similar to Google Doc, multi-player games (e.g., sudoku, whac-a-mole, coordination games), multiple-choice tests, and survey. The software also provides several communication and collaboration tools, such as a text chat functionality, a to-do list, and a voting tool, configured by the researcher for some or all of the tasks to be administered. POGS is designed to support sophisticated research designs that involve the collection of both individual-level and group-level data. For example, a researcher can administer a pre-test questionnaire (completed independently), a series of interactive group tasks in various types, and a post-test questionnaire (completed independently) within a single platform without routing participants to different sites. 
 
-Participants can join a session hosted on POGS from anywhere as long as they have stable internet connectivity. Participants who sign up for a study usually receive a URL to a session, which starts when a set number of invited participants have logged in to the system. We recommend participants use the **Chrome** browser to access the session. Once a session starts, participants are automatically led to complete the scheduled, timed tasks. Input from all group members are synchronized through the progression of the tasks and visible to all members.  
+Participants can join a session hosted on POGS from anywhere as long as they have reliable internet connectivity. Participants who sign up for a study usually receive a unique URL to a session, which starts when a set number of invited participants have logged in to the system. We recommend using the most updated version of **Chrome** browser to access the session. Once a session starts, participants are automatically led to complete the scheduled, timed tasks. Input from all group members are synchronized through the progression of the tasks and visible to all members.  
 
 The core software is written in Java using the Spring Framework for the backend and JavaScript for the browser frontend. 
 
 # Tutorial <a id="tutorial"></a>
 
-We will now describe how to conduct a study using POGS.  
+We will now describe how to design and run a study using POGS.  
 
 ### Table of Contents
 
@@ -60,22 +60,22 @@ We will now describe how to conduct a study using POGS.
 
 ## 1. Create a Research Group <a id="createResearchGroup"></a>
 
-The first step after [login](https://pogs.info/admin) is to create a **research group**. If you would like to join an existing **research group**, you can [assign that **research group** to you or other users](#assignResearchGroup) who will manage the study.
+The first step after login is to create a research group. If you would like to join an existing research group, you can [add yourself to that research group](#assignResearchGroup) or others who will run the study.
 
-To create a new **research group** click **Admin** and then **Research groups**. Then, click **Create new Research Group**. Enter a group name and hit **Create Research Group**.
+To create a new research group click **Admin** and then **Research groups** (as shown in the screenshot below). Then, click **Create New Research Group**. Enter a group name and hit **Create Research Group**.
 
 ![Admin menu](images/adminMenu2.png)
 
 ## 2. Assign Users to the Research Group <a id="assignResearchGroup"></a>
 
-To assign a **research group** to a particular user, go to **Admin** and then **Users**. Select the user's first name, last name, or email address. It will open **Edit user** page. On this page, under **Research groups**, make sure that the **research group** the **user** should be part of is selected in the right box under **Chosen groups**. Clicking on the name of the **research group** will move the name to the right box. You can undo this action by clicking on the name of the **research group** again. After finishing editing, click **Save user**.
+To add a particular user to an existing research group, go to **Admin** and then **Users**. Select the user's first name, last name, or email address. It will open the **Edit user** page. On this page, under **Research groups**, make sure that the research group to which you want to add the user has been selected in the right box under **Chosen groups**. Clicking on the name of the research group will move the research group to the right box. You can undo this action by clicking on the name of the research group again. After finishing editing, click **Save user**.
 
 ![research group](images/researchGroup.png)
 
 
 ## 3. Create a Study <a id="createStudy"></a>
 
-**Study** is a collection of several **sessions**. In some cases, a **study** may involve various conditions (e.g., control condition and experimental conditions), which can be reflected in configurations in the associated **sessions**. For example, suppose researchers want to vary the availability of communication media across different conditions. In that case, they can enable **communication** (i.e., text chat) in one condition and disable it in another condition.  
+A **study** consists of **sessions** in POGS. In some cases, researchers may create a study that represents a certain experimental condition if relevant. Varying features in different study conditions can later be reflected in configurations in the associated sessions. For example, suppose researchers want to vary the availability of communication media across different conditions. In that case, they can enable **communication** (i.e., text chat) in one condition and disable it in another condition. Configurations can be set at various levels such as [task plugins](#taskPluginConfig), [tasks](#task), or [sessions](#session). More on this later.   
 
 Each **study** is associated with a **research group**. Only users associated with the same **research group**(s) can see the configurations and data for the **study** and **session**. 
 
