@@ -75,11 +75,11 @@ To add a particular user to an existing research group, go to **Admin** and then
 
 ## 3. Create a Study <a id="createStudy"></a>
 
-A **study** consists of **sessions** in POGS. In some cases, researchers may create a study that represents a certain experimental condition if relevant. Varying features in different study conditions can later be reflected in configurations in the associated sessions. For example, suppose researchers want to vary the availability of communication media across different conditions. In that case, they can enable **communication** (i.e., text chat) in one condition and disable it in another condition. Configurations can be set at various levels such as [task plugins](#taskPluginConfig), [tasks](#task), or [sessions](#session). More on this later.   
+A study consists of sessions in POGS. In some cases, researchers may create a study that represents a certain experimental condition if relevant. Varying features in different study conditions can later be reflected in configurations in the associated sessions. For example, suppose researchers want to vary the availability of communication media across different conditions. In that case, they can enable communication (e.g., text chat functionality) in one condition and disable it in another condition. Configurations can be set at various levels such as [task plugins](#taskPluginConfig), [tasks](#task), or [sessions](#session). More on this later.   
 
-Each **study** is associated with a **research group**. Only users associated with the same **research group**(s) can see the configurations and data for the **study** and **session**. 
+Each study is associated with a research group. Only users associated with the same research group(s) can see the configurations and data for the study and its associated sessions. 
 
-To create a new **study**, go to **Studies** on the top menu and click **Create new study**. To edit an existing **study**, click the study's name under **Study name** and click **Edit study**.
+To create a new study, go to **Studies** on the top menu and click **Create new study**. To edit an existing study, click the study's name under **Study name** and click **Edit study**.
 
 ![session edit](images/sessionEdit.png)
 
@@ -88,25 +88,27 @@ The **Edit study** page has the following fields:
 - **Study name**: A short title of the study. This title is shown on the admin menu page under **Studies** and is not visible to the participants. 
 - **Description**: A more detailed description of the study.
 - **Session prefix**: This is a prefix that will be applied to all sessions associated with the current study. The prefix contains letters and/or numbers without spaces or special characters.
-- **Research groups** - Members of the research groups in the **Chosen groups** have permission to see and edit the study. **Make sure to include at least one of the research groups you or other users of your team are associated with; otherwise, you will not be able to edit this study after saving**.
+- **Research groups** - Members of the research groups in the **Chosen groups** have permission to see and edit the study. 
+
+> *IMPORTANT*: Make sure to include at least one of the research groups you or other users of your team are associated with; otherwise, you will not be able to edit this study after saving.
 
 To save the changes, click **Save study**. Or hit **Cancel** to undo any unsaved changes.
 
 ## 4. Set Task Plugin Configurations<a id="taskPluginConfig"></a>
 
-After setting a **study**, you need to set up **tasks** that will be used for the **study**. A **task** in POGS has a **task plugin** associated with it, and you should create a **task plugin** first before making a task. **Task plugins** provide ways to customize the **tasks** you want to use in your **study**. Each **task** must use one of the available **task plugins**, but if you are going to build your own plugin, you can do so following the [developer manual for task plugins](https://github.com/CCI-MIT/POGS/wiki/Working-with-Plugins). All the **task plugins** can be seen by clicking **Admin** on the top menu bar and then **Task plugins**.
+After setting a study, you need to set up tasks for the study. Every task in POGS has a specific task plugin associated with it, and **you should create a task plugin first before making a task.** Task plugins provide ways to customize the tasks you want to use in your study. Each task must use one of the available task plugins, but if you are going to build your own plugin, you can do so following the [developer manual for task plugins](https://github.com/CCI-MIT/POGS/wiki/Working-with-Plugins). All the task plugins can be seen by clicking **Admin** on the top menu bar and then **Task plugins**.
 
 ![Admin menu](images/adminMenu2.png)
 
-Once you click **Task plugins**, you will see a list of currently available **task plugins**. Refer to the [section on the type of task plugins](#taskPluginTypes) for the detailed descriptions of various **task plugins**. Ideally, you should have decided on specific configurations for study's tasks prior to this step. 
+Once you click **Task plugins**, you will see a list of currently available task plugins. Refer to the [section on the type of task plugins](#taskPluginTypes) for the detailed descriptions of various task plugins. We recommend you check these descriptions of existing task plugins as you decide on specific configurations for your tasks. 
 
 When you try to create a new configuration or edit an existing configuration, you will see a page like this.
 
 ![survey plugin](images/surveyPlugin.png)
 
-> *IMPORTANT*: In general, we recommend creating a new **configuration** for your task to avoid editing the existing configurations others may be using. When creating a new **configuration**, you may refer to a sample **configuration** similar to the configuration required for your task. If you can use an existing **task plugin configuration** as-is, you may not need to create a new configuration. Note the configuration name and add it to your task. See the [task section](#task) for more details.
+> *IMPORTANT*: In general, we recommend creating a **new configuration** for your task to avoid editing the existing configurations others may be using. When creating a new configuration, you may refer to a sample configuration similar to the configuration required for your task. If you can use an existing task plugin configuration as-is, you may not need to create a new configuration. Note the configuration name and add it to your task. See the [task section](#task) for more details.
 
-To create a new **configuration**, first enter a short, descriptive **Configuration name** and have the name noted. You will need this configuration name when you create a **task**. 
+To create a new configuration, first enter a short, descriptive **Configuration name** and have the name noted. You will need this configuration name when you create a task. 
 
 Checking the box for **Use override scripts** will open options to add three types of **executable scripts**: **Script to run before work**, **Script to run after work**, and **Script to score**. Details on creating and using these scripts are described in the [developer manual for executable scripts](https://github.com/CCI-MIT/POGS/wiki/Working-with-Executable-Scripts). Briefly, a **Script to run before work** allows you to incorporate information available at runtime in subsequent tasks (e.g., based on the roster of users, have a task that forces turn-taking among users); a **Script to run after work** allows you to incorporate information available after task execution in following tasks (e.g., adding subject attributes from an earlier survey task to future tasks); and a **Script to score** allows you to use algorithms to score task performance.
 
