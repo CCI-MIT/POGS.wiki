@@ -1,6 +1,6 @@
 # About POGS 
 
-The Platform for Online Group Studies (POGS) is a tool for developing and conducting online experiments involving group collaboration. It allows researchers to easily design various types of tasks, manipulate group communication structures, and support group processes with collaboration tools and bots. Researchers can run a set of tasks in various configurations and collect individual- and group-level data simultaneously within a single platform. Sessions created using POGS can be easily accessed via a web browser, allowing researchers to recruit a diverse pool of participants. 
+The Platform for Online Group Studies (POGS) is a tool for developing and conducting online experiments involving group collaboration. It allows researchers to easily design various types of tasks, manipulate group communication structures, and support group processes with collaboration tools and bots. Researchers can run a set of tasks in various configurations and collect individual- and group-level data simultaneously within a single platform. Sessions created using POGS can be easily accessed via a web browser, allowing researchers to recruit anyone with internet connection.  
 
 The development of POGS has been supported by the U.S. Army Research Laboratory and the U.S. Army Research Office under grant number W911NF-15-1-0577. 
 
@@ -19,7 +19,7 @@ The development of POGS has been supported by the U.S. Army Research Laboratory 
 - [Anita Williams Woolley](https://anitawoolley.com/)
 - [Min Jian Yang](https://iea.ece.ucsb.edu/people/minjian-yang)
 
-*Author Note*: Young Ji Kim drafted most of the user manual, and questions about POGS or the user manual can be sent to ykim@comm.ucsb.edu. Other contributors are listed in alphabetical order. 
+*Author Note*: Young Ji Kim is the primary author of the user manual, and questions about POGS or the user manual can be sent to ykim@comm.ucsb.edu. Other contributors are listed in alphabetical order. 
 
 ### Citation 
 
@@ -29,11 +29,11 @@ To cite POGS, please use the following:
 
 # About This Manual
 
-This document aims to give a broad [overview of POGS](#systemOverview) and provide a basic [tutorial](#tutorial) for users on how to create a study from beginning to end. Here **users** refers to researchers who use this system for administering online laboratory experiments for their research studies (we will use **researchers** and **users** interchangeably). We will use **subjects** or **participants** to refer to individuals invited to a session in POGS as part of a research study.
+This document aims to give a broad [overview of POGS](#systemOverview) and provide a basic [tutorial](#tutorial) for users on how to create a study from beginning to end. Throughout the manual, **user** refers to a researcher who uses this system for administering online laboratory experiments for their research studies (we will use terms **researchers** and **users** interchangeably). We use **subjects** or **participants** to refer to individuals invited to participate in a study run on POGS.
 
 # System Overview <a id="systemOverview"></a>
 
-POGS provides a general and flexible framework for conducting online experiments involving synchronous collaboration on a set of tasks by a group of humans and non-human agents. The software contains functionality to configure, schedule, run, and monitor sessions, and analyze task performance results. Participants can complete multiple tasks sequentially or simultaneously, depending on the configuration chosen by the researcher. The system supports various task types, including collaborative typing similar to Google Doc, multi-player games (e.g., sudoku, whac-a-mole, coordination games), multiple-choice tests, and survey. The software also provides several communication and collaboration tools, such as a text chat functionality, a to-do list, and a voting tool, configured by the researcher for some or all of the tasks to be administered. POGS is designed to support sophisticated research designs that involve the collection of both individual-level and group-level data. For example, a researcher can administer a pre-test questionnaire (completed independently), a series of interactive group tasks in various types, and a post-test questionnaire (completed independently) within a single platform without routing participants to different sites. 
+POGS provides a general and flexible framework for conducting online experiments involving synchronous collaboration on a set of tasks by a group of humans and non-human agents. The software contains functionality to configure, schedule, run, and monitor sessions, and analyze task performance results. Participants can complete multiple tasks sequentially or simultaneously, depending on the configuration chosen by the researcher. The system supports various task types, including collaborative typing similar to Google Doc, multi-player games (e.g., sudoku, whac-a-mole, coordination games), multiple-choice tests, and survey. The software also provides several communication and collaboration tools, such as a text chat functionality, a to-do list, and a voting tool, configured by the researcher for some or all of the tasks to be administered. POGS is designed to support sophisticated research designs that involve the collection of both individual-level and group-level data. For example, a researcher can administer a pre-test questionnaire (completed independently), a series of collaborative tasks of various types (completed by a group), and a post-test questionnaire (completed independently) within a single platform without routing participants to different sites. 
 
 Participants can join a session hosted on POGS from anywhere as long as they have reliable internet connectivity. Participants who sign up for a study usually receive a unique URL to a session, which starts when a set number of invited participants have logged in to the system. We recommend using the most updated version of **Chrome** browser to access the session. Once a session starts, participants are automatically led to complete the scheduled, timed tasks. Input from all group members are synchronized through the progression of the tasks and visible to all members.  
 
@@ -75,7 +75,7 @@ To add a particular user to an existing research group, go to **Admin** and then
 
 ## 3. Create a Study <a id="createStudy"></a>
 
-A study consists of sessions in POGS. In some cases, researchers may create a study that represents a certain experimental condition if relevant. Varying features in different study conditions can later be reflected in configurations in the associated sessions. For example, suppose researchers want to vary the availability of communication media across different conditions. In that case, they can enable communication (e.g., text chat functionality) in one condition and disable it in another condition. Configurations can be set at various levels such as [task plugins](#taskPluginConfig), [tasks](#task), or [sessions](#session). More on this later.   
+Technically speaking, in POGS, a study simply refers to a collection of sessions. Researchers can create a study to group all the sessions of the research project. In some cases, researchers may create a study to group sessions for one of the experimental conditions, if applicable. This decision is up to the researchers. Note that different features of study conditions can be configured at various levels such as [task plugins](#taskPluginConfig), [tasks](#task), or [sessions](#session). For example, if you would like to vary the availability of communication channels across groups, you can enable a communication channel (e.g., text chat) in one session and disable in another session. If you would like to vary that across tasks within the same group, you can turn on or off the chat for each task. More on this later.   
 
 Each study is associated with a research group. Only users associated with the same research group(s) can see the configurations and data for the study and its associated sessions. 
 
@@ -85,7 +85,7 @@ To create a new study, go to **Studies** on the top menu and click **Create new 
 
 The **Edit study** page has the following fields:
 
-- **Study name**: A short title of the study. This title is shown on the admin menu page under **Studies** and is not visible to the participants. 
+- **Study name**: A short title of the study. This title is shown on the admin menu page under **Studies** and is not visible to the study participants. 
 - **Description**: A more detailed description of the study.
 - **Session prefix**: This is a prefix that will be applied to all sessions associated with the current study. The prefix contains letters and/or numbers without spaces or special characters.
 - **Research groups** - Members of the research groups in the **Chosen groups** have permission to see and edit the study. 
@@ -96,7 +96,7 @@ To save the changes, click **Save study**. Or hit **Cancel** to undo any unsaved
 
 ## 4. Set Task Plugin Configurations<a id="taskPluginConfig"></a>
 
-After setting a study, you need to set up tasks for the study. Every task in POGS has a specific task plugin associated with it, and **you should create a task plugin first before making a task.** Task plugins provide ways to customize the tasks you want to use in your study. Each task must use one of the available task plugins, but if you are going to build your own plugin, you can do so following the [developer manual for task plugins](https://github.com/CCI-MIT/POGS/wiki/Working-with-Plugins). All the task plugins can be seen by clicking **Admin** on the top menu bar and then **Task plugins**.
+After creating a study, you need to set up tasks for the study. Every task in POGS has a specific task plugin associated with it, and **you should create a task plugin first before making a task.** Task plugins provide ways to customize the tasks you want to use in your study. Each task must use one of the available task plugins, but if you are going to build your own plugin, you can do so following the [developer manual for task plugins](https://github.com/CCI-MIT/POGS/wiki/Working-with-Plugins). All the task plugins can be seen by clicking **Admin** on the top menu bar and then **Task plugins**.
 
 ![Admin menu](images/adminMenu2.png)
 
