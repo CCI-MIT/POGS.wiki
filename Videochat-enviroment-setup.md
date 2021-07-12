@@ -39,8 +39,25 @@ Click do add API KEY -> Add your own key (Add public API key) -> PASTE the conte
 
 2.2 Copy the newly created API key 
 
+## 3. Add POGS webhook at Jitsi as a Service
+Go to https://jaas.8x8.vc/#/webhooks and click `Add endpoint`
 
-## 3. Setup enviroment variables
+Fill in these fields:
+
+Endpoint URL*: YOUR_POGS_URL/jitsiwebhook
+
+Leave the Authorization header field empty.
+
+Select the following events:
+
+```
+RECORDING_UPLOADED
+RECORDING_STARTED
+TRANSCRIPTION_UPLOADED
+RECORDING_ENDED
+```
+
+## 4. Setup POGS server environment variables
 
 And setup the right path to the generated key at: `/POGS/.env`.
 
@@ -57,6 +74,7 @@ SMTP_HOST=smtp.server.net
 SMTP_PORT=25
 SMTP_USERNAME=smtpserverusername
 SMTP_PASSWORD=password
+
 
 ```
 [Reference](https://developer.8x8.com/jaas/docs/api-keys-generate-add)
