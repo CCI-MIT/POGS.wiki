@@ -11,4 +11,5 @@
    * [[Working with Executable Scripts]]
    * [[Writing and running tests]]
    * [[Export data]]
+   * [[Videochat environment setup]]
 
