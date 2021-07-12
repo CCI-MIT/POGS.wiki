@@ -9,7 +9,7 @@ We recommend reading this documentation in the following order:
 * [User Manual](https://github.com/CCI-MIT/POGS/wiki/Platform-for-Online-Group-Studies-%28POGS%29-User-Manual) 
 * [POGS Architecture](https://github.com/CCI-MIT/POGS/wiki/POGS-Architecture)
 * [Development Environment Setup](https://github.com/CCI-MIT/POGS/wiki/Development-Environment-Setup)
-* [Video chat environment setup](https://github.com/CCI-MIT/POGS/wiki/Videochat-enviroment-setup)
+* [Video chat environment setup](https://github.com/CCI-MIT/POGS/wiki/Videochat-environment-setup)
 
 If you want to only install POGS without configuring your development environment, you can follow the quick start guide in `README.md`.
 
