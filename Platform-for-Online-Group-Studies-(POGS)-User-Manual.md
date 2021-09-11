@@ -206,7 +206,7 @@ Participants see a table that describes the payoff rules and then options (a set
 
  ![minimum effort live](images/minimumeffortInstructions2.png)
 
-### Please do NOT use the following plugins
+### Please do NOT use the following plugins until further notice. 
 * Specialized Typing (typingInColorsPlugin)
 * Specialized Survey (surveyTwoAnswersPlugin)
 
