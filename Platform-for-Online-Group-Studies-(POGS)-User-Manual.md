@@ -121,17 +121,7 @@ We will now briefly describe several built-in **task plugins** and how to use th
 ### General Typing (typingEtherpadPlugin)
 ***typingEtherpadPlugin*** allows a group of participants to type simultaneously, similar to Google Docs. It can be used for tasks that involve collaborative typing, writing, and brainstorming. 
 
-### Specialized Typing (typingInColorsPlugin)
 
-***typingInColorsPlugin*** is designed to support a particular type of typing tasks with more coordination complexity. Specifically, it is used for tasks that show passage where words are shown in various colors, require participants to choose one color, and ask them to type in the workspace only the text in their selected color.
-
-Here's an example of a configuration setting in the system:
-
-![typing in colors plugin](images/typingInColors.png)
-
-Here's what participants see in a live session:
-
-![typing in colors subject view](images/typinginColors_subject.png)
 
 ### Equation Typing (equationTypingPlugin)
 
@@ -141,7 +131,6 @@ Here's what participants see in a live session:
 ![equation typing subject view](images/equationIndependent.png)
 
 There are two execution modes in this plugin: **independent** and **interdependent**. The interdependent mode imposes a turn-taking rule among participants (one entry by one participant at a time and the turn is randomly assigned). In contrast, the independent mode does not impose any restrictions.
-
 
 
 ### General Survey (surveyPlugin)
@@ -171,12 +160,6 @@ Here's an example where a researcher used **${otherTeammates}** to use a network
 ![survey variables](images/surveyPlugin_var.png)
 
 In a live session, all the other group members' names for the current session will be added in separate rows.
-
-### Specialized Survey (surveyTwoAnswersPlugin)
-
-**surveyTwoAnswersPlugin** is explicitly designed to add coordination complexity to group problem-solving tasks that use the multiple-choice question format. In typical problem-solving tasks (e.g., a set of questions with multiple answer options), a question item is accompanied by a single answer field. In the task supported by **surveyTwoAnswersPlugin**, a question is followed by two answer fields, each of which must be answered by different individuals. When a user attempts to choose an answer in the first answer field, the second answer field is blocked for this user, and it must be answered by another user in the group (see a screenshot of the participant's view).
-
-![survey two answers](images/surveyTwoAnswers.png)
 
 ### Qualtrics Survey Embedding (qualtrixPlugin)
 Using ***qualtrixPlugin***, you can embed a survey made in Qualtrics into a task created in POGS. Note that every task in POGS is timed, and we recommend allowing sufficient time to complete the survey.
@@ -223,6 +206,9 @@ Participants see a table that describes the payoff rules and then options (a set
 
  ![minimum effort live](images/minimumeffortInstructions2.png)
 
+### Please do NOT use the following plugins
+* Specialized Typing (typingInColorsPlugin)
+* Specialized Survey (surveyTwoAnswersPlugin)
 
 ## 6. Create Tasks <a id="task"></a>
 After deciding which **task plugins** to use for your tasks and configuring them, you will create **tasks**. 
