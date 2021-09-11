@@ -178,9 +178,6 @@ and then fill the grid on the next page.
 
 ![memory task](images/memoryGridMain.png)
 
-The number of rows and columns is configurable. <!-- The advanced setting also supports assigning different colors per column and requiring participants to fill only the column of their assigned color. 
-
-![memory task color](images/memoryGridColor.png) -->
 
 ### Sudoku (sudokuPlugin)
 
