@@ -106,11 +106,11 @@ When you try to create a new configuration or edit an existing configuration, yo
 
 ![survey plugin](images/surveyPlugin.png)
 
-> *IMPORTANT*: In general, we recommend creating a **new configuration** for your task to avoid editing the existing configurations others may be using. When creating a new configuration, you may refer to a sample configuration similar to the configuration required for your task. If you can use an existing task plugin configuration as-is, you may not need to create a new configuration. Note the configuration name and add it to your task. See the [task section](#task) for more details.
+> *IMPORTANT*: In general, we recommend creating a **new configuration** for your task so you can avoid editing the existing configurations other researchers may be using. When creating a new configuration, you may refer to a sample configuration similar to the configuration for your task. If you can use an existing task plugin configuration as-is, you may not need to create a new configuration. In this case, simply remember the configuration name and add it to your task. See the [task section](#task) for more details.
 
-To create a new configuration, first enter a short, descriptive **Configuration name** and have the name noted. You will need this configuration name when you create a task. 
+To create a new configuration, first, enter a short, descriptive **Configuration name** and have the name noted. You will need this configuration name when you create a task. 
 
-Checking the box for **Use override scripts** will open options to add three types of **executable scripts**: **Script to run before work**, **Script to run after work**, and **Script to score**. Details on creating and using these scripts are described in the [developer manual for executable scripts](https://github.com/CCI-MIT/POGS/wiki/Working-with-Executable-Scripts). Briefly, a **Script to run before work** allows you to incorporate information available at runtime in subsequent tasks (e.g., based on the roster of users, have a task that forces turn-taking among users); a **Script to run after work** allows you to incorporate information available after task execution in following tasks (e.g., adding subject attributes from an earlier survey task to future tasks); and a **Script to score** allows you to use algorithms to score task performance.
+Checking the box for **Use override scripts** will open options to add three types of **executable scripts**: **Script to run before work**, **Script to run after work**, and **Script to score**. Details on creating and using these scripts are described in the [developer manual for executable scripts](https://github.com/CCI-MIT/POGS/wiki/Working-with-Executable-Scripts). Briefly, a **Script to run before work** allows you to incorporate information available at runtime into subsequent tasks (e.g., based on the roster of users, have a task that forces turn-taking among users); a **Script to run after work** allows you to incorporate information available after task execution into subsequent tasks (e.g., displaying subject attributes such as gender and education gathered from an earlier survey task during subsequent tasks); and a **Script to score** allows you to use algorithms to score task performance during a live session (vs. after session).
 
 **Dictionary** can be specified if you want to use a dictionary (a set of keys and values) to score tasks. 
 
@@ -319,10 +319,9 @@ To create a new task group, go to **Task groups** on the top menu and then click
 
 ## 8. Create a Session <a id="session"></a>
 
-With all the previous steps you should be able to create a new session for your study. Remember that you can always reuse tasks configurations, tasks, and task groups from previously created ones.
-To create or edit a sesion you must first go into the study page in which you would like to create the session.And then click in the session name or in the **Create new session** button.
+With all the previous steps, you should be able to create a new session for your study. Remember that you can always reuse tasks and task groups you previously created. To create or edit a sesion you must first go into the study page under which you would like to create the session. And then click on the session name or the **Create new session** button.
 
-The session has many configuration fields they are divided as follows:
+The session page has many configuration fields as the following:
 
 ### Basic configuration
 
