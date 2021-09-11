@@ -310,10 +310,11 @@ The session page has many configuration fields as the following:
 
 ![](images/sessionBasic.png)
 
-- **Session schedule type** - is how the session should start. There are two options available:
-    - **Scheduled to a specific date** - if this is set the session will only allow subjects to join when the session is about to start. It uses the **Session start date** as the date/time the session should start.
-    - **Perpetual for a period of time** - if this is set, the session will automatically start as soon as the right ammount of subjects (field **Number of subjects to start session**) is reached. Since the subjects won't be created beforehand, the system will use the **Subject prefix** field to discover that the current subject belongs to this session. This should be a sequence of letters and numbers without empty spaces. The session will accept subjects in the period between the **Perpetual start date** and **Perpetual end date** dates. 
-![](images/sessionPerpetual.png)
+- **Session schedule type**: This setting allows you to set how a session should start. There are three options available. 
+    - **Scheduled to a specific date**: If checked, the session will start a specific date and time and participants cannot join the session outside the specified time. If you decide to use this setting, make sure to set the **Session start date** as the date and time the session should start.
+    - **Perpetual for a period of time with landing page** - if this is set, the session will automatically start as soon as the right ammount of subjects (field **Number of subjects to start session**) is reached. Since the subjects won't be created beforehand, the system will use the **Subject prefix** field to discover that the current subject belongs to this session. This should be a sequence of letters and numbers without empty spaces. The session will accept subjects in the period between the **Perpetual start date** and **Perpetual end date** dates. ![](images/sessionPerpetual.png)
+    - **Perpetual for a period of time with subject prefix script**
+
 - **Suffix** - here the study session prefix is already filled in, the suffix should probably be a number or a sequence of letters to better identify the session afterwards. 
 
 ### Pages
