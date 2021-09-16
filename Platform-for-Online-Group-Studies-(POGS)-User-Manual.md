@@ -321,75 +321,69 @@ A session consists of several pages, which can be turned on or off, depending on
 - **Intro Page Enabled**: If checked, the system will display an intro page, which is typically used to greet participants and provide an introduction of the study and the POGS interface. The intro page is displayed prior to the actual tasks. 
 - **Roster Page Enabled**: If checked, the roster of group members who will work together during the current session will be shown.
 - **Waiting Room - Maximum Waiting Time (in seconds)**: You may set how long before the session starts participants can enter the waiting room. 
-- **Display Name Change Page Enabled**: If checked, participants can change their display name. 
-- **Done page enabled** - if set a done page will be displayed. This is the page where the final scoreboard table will be displayed as well if set to be displayed.
-### Task execution
-The tasks can be executed in three different ways:
-- **Sequential, fixed order** - as the name suggests the system will use the order defined in the task grop as a "play list" and will do that sequentially.
-- **Sequential, randomized order** - the system will randomize the order of the tasks from the task group, and the tasks will be executed sequentially.
-- **Parallel** - the system will allow subject to change between tasks as they please. The time for all tasks to be completed will be defined by the **fixed iteraction time** field.
+- **Display Name Change Page Enabled**: If checked, participants can change their display name, which replaces the default name created by the system or the researcher. 
+- **Done Page Enabled**: If checked, participants will be shown a page indicating they have completed the session after finishing the last task. Checking the box will open a text field where you can enter the text that will be shown to the participants. Done Page is also where where the final scoreboard table will be displayed if is set to be displayed.
+- **Done Redirect Url**: If Done Page is enabled and a URL is entered here, participants will be redirected to the URL after finishing the last task. It is typically used to give participants a post-test survey hosted on a third-party platform such as Qualtrics. 
+- **Session to session done redirection**: In some cases, researchers may need to run multiple sessions with the same set of participants. Checking this box will ensure that participants get redirected to the subsequent session. 
 
-### Communication & collaboration
-The communication and collaboration tools are identical to the task defined ones. Currently this is not working, but the ideia is to have a session wide definition or override that can be either enforced or be the default one if the tasks does not set any configuration for them.
+### Tasks
+Researchers can set how tasks are to be executed during the session in the following ways:
+
+- **Sequential, fixed order**: If this option is selected, the system will use the order defined in the task grop setting and execute the tasks sequentially (one task at a time). 
+- **Sequential, randomized order**: If this option is selected, the system will randomize the order of the tasks from the task group and execute the tasks sequentially (one task at a time).  
+- **Sequential, randomized task group order**: If this option is selected, the system will randomize the order of the task groups (applicable when multiple task groups are used for a single session) and execute the tasks sequentially (one task at a time). That is, the order within each task group is fixed but the order of the task groups is randomized. 
+- **Parallel**: If this option is selected, the system will execute all the tasks simulatenously and allow participants to move between tasks as needed. Once you select this option, a new field called **Fixed interaction time** opens up and the number (in seconds) entered here defines the length of time given to complete all the tasks.
+
+### Communication & Collaboration
+Communication settings and collaboration widgets are the same as the ones in the task settings. See the [task](#task) setting instructions. 
 
 ### Feedback
-- **Scoreboard enabled** - if set a scoreboard will appear at the done page. 
-- **Scoreboard display type** - Ideally in the future we will support the display type to also happen at the end of each task.
-- **Use display names** - if set the system will show in the scoreboard the display names (potentially given by the subjects at the diplay change page)
+- **Scoreboard Enabled**: If checked, a scoreboard summarizing task performance scores will appear at the **Done Page**.
+- **Scoreboard Display Type**: Currently, we only support displaying the scoreboard at the end of the session, but we plan to have a functionality of displaying it at the end of each task. 
+- **Use Display Names**: If checked, the system will show the scores with participants' display names instead of the default system-generated names. 
  
 ### Team composition
-The session teams can be composed by different methods and at different moments.
+A team can be composed in the following ways: 
 
-- **Team creation method** - is how the system should creat the teams, the available options are:
-    - **Specified by researcher** - the researcher will create the teams before hand (currently not supported)
-    - **Randomly selected** - the system randomize the teams of size defined by the **Team size** field.
-    - **Randomly selected - based on a matrix** - the system will use the provided **Team creation matrix** to create the teams according to the configuration.
-- **Could not assign to team message** - this message will be displayed if the system can not add a subject to a team because the teams were already filled.
+- **Team Creation Method**: It defines how a team is to be composed once the set number of participants have joined the session. Currently, there are two options:
+    - **Randomly selected - multiple groups of a single specific size**: If this option is selected, the system will randomly assign participants to teams of a particular size as defined by the number in the **Team size** field.
+    - **Randomly selected - multiple groups of multiple sizes (based on a matrix)**: If this option is selected, the system will use the information entered in the **Team Creation Matrix** field to create teams. 
+- **Could Not Assign to Team Message**: Text entered in this field will be displayed to participants if the system failed to assign them to a team (e.g., extra participants due to over-recruitment)
 
-![](images/sessionTeam.png)
+### Scripts
+You can run scripts that define advanced settings for session execution. Scripts must be pre-written and saved using **Executable Scripts**. 
+
+- **Session wide script override**: Select a script that defines settings applicable to the entire session can be used. 
+- **Script that runs before the session start**: Select a script that defines settings prior to the session start (e.g., random assignment of participants with a certain condition) 
+- **Script that runs after the session is done**: Select a script that defines settings after the session is completed (e.g., setting a particular way of displaying the scoreboard)
+
 ### Task groups
-This is where the task groups get associated with the session. You can add more then one task group. The system will only display tasks groups that are associated with the research groups that you belong to.
+This is where you select the task groups to run for the given session. You can add more than one task group. The system will only display task groups that are associated with the research groups that you belong to. Clicking the task group names in the left box under **Available groups** will move them to the right box under **Chosen groups**. 
 
 ![](images/sessionTaskGroups.png)
 
+Click **Create session** to save the session settings. 
+
+
 ### Subjects
-After saving a session, or clicking on one already created the researcher will be directed to a page similar to this:
+Once you create a new session or click an existing session, you will be directed to a page where you can define settings for session participants and advanced communication settings among the participants. The page looks like this:
 
 ![](images/sessionDisplayPage.png)
 
-This pages provides the researcher the ability to setup the subjects by clicking in the **Edit subjects** button.
-
-The following fields will be used if any of the tasks uses the *Matrix chat constraint* communication type.
-
-It also allows the resercher to change the current communication matrix constraint by clicking in the **Edit communication constraint**.
-
-#### Edit subjects
-This page allows the researcher to do the following:
-
- - **Add subject** button: add a new subject to the subject list
-     - **Subject external id** - is the id the subject will use in order to participate in the study. This can't be changed by the subject. Normally set to letters and numbers without whitespaces.
-     - **Subject display name** - is the display name the system will use to identify the subject on the rosters and widgets. This can be overriden by the user if the *Enable display name page* is set to true.
- - **Add attribute** button: adds a new attribute to the subject. This attributes will be displayed when a subject mouses over the team roster. This is to be used to inform other subjects about specific skills or education the subject may have.
-     - **Attribute name** - is the attribute name Ex.: *Education level*
-     - **Attribute value** - is the the value itself Ex.: *Bachelor in computer science*
- - **The trash icon** will delete the current subject or attribute.
-
-![](images/sessionEditSubject.png)
- 
 #### Edit communication constraint
 
-This page enables the researcher to check which communication will be allowed between the subjects.
-If set to true the communication will be allowed, if set to false it won't.
+This setting is used if any of the tasks uses the *Matrix chat constraint* communication type.
+This page enables the researcher to pre-define whether communication will be allowed between certain participants. If a small box is checked between a participant in a column and a participant in a row, communication between them will be allowed. 
 
 ![](images/subjectCommMatrix.png)
 
+
 #### Create channel
 
-This page enables the researcher to crate/edit channels similar to group chats that only the selected subjects can view and send messages.
+This page enables the researcher to create sub-group channels within a group. That is, in addition to the global group chat where everyone can talk with everyone else, sub-group channels can be created to offer a separate communicaiton channel to a subset of participants. 
 
-- **Channel name** - the name that will be displayed to the subjects chat under the team roster. This should not be a big name.
-- **Subjects** - This panel allows the researcher to select the subjects that should be allowed to talk in this channel
-
+- **Channel name**: Enter a name that will be displayed to the participants under the team roster. Choose a short name. 
+- **Subjects**: Select the subjects that should belong to the channel created above.  
 
 ![](images/channelSubjectDisplay.png)
 
