@@ -25,7 +25,7 @@ In this step-by-step demo, we are building a simple Tic Tac Toe POGS Plugin. Thi
 
 
 
-# A step-by-step demo for building a simple Plugin
+A step-by-step demo for building a simple Plugin
 
 
 
