@@ -1,6 +1,10 @@
-In this step-by-step demo, we are building a simple Tic Tac Toe POGS Plugin. This exercise is expected to expose you to all the necessary building blocks in the process of developing a POGS Plugin. We've divided this document into the 3 broad categories of code a developer would have to write and since these blocks are sequential we suggest that you cover these sections in order
+In this step-by-step demo, we are building a simple Tic Tac Toe POGS Plugin. This exercise is expected to expose you to all the necessary building blocks in the process of developing a POGS Plugin. We've divided this document into the 3 broad categories of code a developer would have to write and since these blocks are sequential we suggest that you cover these sections in order. 
+Usually one would play Tic Tac Toe as a single player but, in order to demonstrate POGS' functionality, we are going to treat this as a multi-player game with two teams - Team-X and Team-O. These teams can have an arbitrary number of players and the developer can enable the researcher to configure this.
 
 ## Setting up the Task
+One of the scripts that gets executed prior to the subjects participating in the Task is the taskBeforeWork.js (https://github.com/CCI-MIT/POGS/blob/master/src/main/resources/plugins/ticTacToePlugin/taskBeforeWork.js). This script does certain bookkeeping activities such as assigning players to teams, deciding who starts, etc.
+
+
 
 ## The Task itself
 
