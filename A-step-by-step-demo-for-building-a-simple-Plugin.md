@@ -10,11 +10,17 @@ One of the scripts that gets executed prior to the subjects participating in the
 `var teamO = [];`
 
 `for(var i=0; i < teammatez.length; i++){`
+
     `if(i%2 ==0){`
+
         `teamX.push(teammatez[i].externalId);`
+
     `} else {`
+
         `teamO.push(teammatez[i].externalId);`
+
     `}`
+
 `}`
 
 `var shouldXStart = parseInt(Math.random() * 2) === 0 ;`
