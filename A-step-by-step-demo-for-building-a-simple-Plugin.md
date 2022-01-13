@@ -4,8 +4,22 @@ Usually one would play Tic Tac Toe as a single player but, in order to demonstra
 ## Setting up the Task
 One of the scripts that gets executed prior to the subjects participating in the Task is the taskBeforeWork.js (https://github.com/CCI-MIT/POGS/blob/master/src/main/resources/plugins/ticTacToePlugin/taskBeforeWork.js). This script does certain bookkeeping activities such as assigning players to teams, deciding who starts, etc.
 
-In the following lines we parse randomly assign the players to 2 teams and perform coin toss to decide which team gets to start.
-   
+In the following lines, we parse randomly assign the players to 2 teams and perform coin toss to decide which team gets to start.
+
+> var teammatez = JSON.parse(teammates);
+
+> var teamX = [];
+> var teamO = [];
+
+> for(var i=0; i < teammatez.length; i++){
+>     if(i%2 ==0){
+>         teamX.push(teammatez[i].externalId);
+>     } else {
+>         teamO.push(teammatez[i].externalId);
+>     }
+> }
+
+> var shouldXStart = parseInt(Math.random() * 2) === 0 ;
 `var teammatez = JSON.parse(teammates);`
 
 `var teamX = [];`
