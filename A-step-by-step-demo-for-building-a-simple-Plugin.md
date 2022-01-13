@@ -10,16 +10,15 @@ One of the scripts that gets executed prior to the subjects participating in the
 `var teamO = [];`
 
 `for(var i=0; i < teammatez.length; i++){`
+    ``if(i%2 ==0){``
 
-    `if(i%2 ==0){`
+        ``teamX.push(teammatez[i].externalId);``
 
-        `teamX.push(teammatez[i].externalId);`
+    ``} else {``
 
-    `} else {`
+        ``teamO.push(teammatez[i].externalId);``
 
-        `teamO.push(teammatez[i].externalId);`
-
-    `}`
+    ``}``
 
 `}`
 
