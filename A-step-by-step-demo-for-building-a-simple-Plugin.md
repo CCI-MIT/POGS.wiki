@@ -6,20 +6,6 @@ One of the scripts that gets executed prior to the subjects participating in the
 
 In the following lines, we parse randomly assign the players to 2 teams and perform coin toss to decide which team gets to start.
 
-> var teammatez = JSON.parse(teammates);
-
-> var teamX = [];
-> var teamO = [];
-
-> for(var i=0; i < teammatez.length; i++){
->     if(i%2 ==0){
->         teamX.push(teammatez[i].externalId);
->     } else {
->         teamO.push(teammatez[i].externalId);
->     }
-> }
-
-> var shouldXStart = parseInt(Math.random() * 2) === 0 ;
 `var teammatez = JSON.parse(teammates);`
 
 `var teamX = [];`
@@ -52,6 +38,7 @@ Once we have made these decisions, we need to communicate them to the other scri
 `completedTaskAttributesToAdd = JSON.stringify(attributesToAddz);`
 
 ## The Task itself
+
 
 ## Postprocessing the Task
 
