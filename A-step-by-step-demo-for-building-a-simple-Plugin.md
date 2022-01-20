@@ -39,7 +39,7 @@ Once we have made these decisions, we need to communicate them to the other scri
 
 ## The Task itself
 In this section, we will talk about the script(s) and HTML files that the subjects would interact with. The two most important ones are: 
-1. taskWork.html - https://github.com/CCI-MIT/POGS/blob/master/src/main/resources/plugins/ticTacToePlugin/taskWork.html and 
+1. taskWork.html - https://github.com/CCI-MIT/POGS/blob/master/src/main/resources/plugins/ticTacToePlugin/taskWork.html 
 2. taskWork.js - https://github.com/CCI-MIT/POGS/blob/master/src/main/resources/plugins/ticTacToePlugin/taskWork.js
 
 ### The HTML file
