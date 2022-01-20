@@ -43,7 +43,13 @@ In this section, we will talk about the script(s) and HTML files that the subjec
 2. taskWork.js - https://github.com/CCI-MIT/POGS/blob/master/src/main/resources/plugins/ticTacToePlugin/taskWork.js
 
 ### The HTML file
-For the Tic Tac Toe plugin, we mainly have two <div> tags - one to display the status of the game and the second containing the actual grid. Reading th
+This file can be divided into 2 top-level <div> tags - 
+1. The 'heading' tag to display the status of the game (https://github.com/CCI-MIT/POGS/blob/695caa6dd0861a827ef6ad25ed4df8ee46e7f3a3/src/main/resources/plugins/ticTacToePlugin/taskWork.html#L4): This section can exist in two states - (1) when the task is in progress it displays whose turn it is and (2) when the task is over, it displays the result of the task.
+2. The 'tic-tac-toe' tag (https://github.com/CCI-MIT/POGS/blob/695caa6dd0861a827ef6ad25ed4df8ee46e7f3a3/src/main/resources/plugins/ticTacToePlugin/taskWork.html#L4): This section contains the actual grid with 'tic-tac-toe-cell' elements that get populated (with X or O depending on whose turn it is) when users click on them.
+
+
+### The Javascript file
+
 
 ## Postprocessing the Task
 
