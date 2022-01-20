@@ -4,7 +4,7 @@ Usually one would play Tic Tac Toe as a single player but, in order to demonstra
 ## Setting up the Task
 One of the scripts that gets executed prior to the subjects participating in the Task is the taskBeforeWork.js (https://github.com/CCI-MIT/POGS/blob/master/src/main/resources/plugins/ticTacToePlugin/taskBeforeWork.js). This script does certain bookkeeping activities such as assigning players to teams, deciding who starts, etc.
 
-In the following lines, we parse randomly assign the players to 2 teams and perform coin toss to decide which team gets to start.
+In the following lines, we randomly assign the players to 2 teams and perform a coin toss to decide which team gets to start. It is worth noting that the `teammates` variable is injected into this script by the POGS framework. It is an array of objects that contain several attributes about the subjects participating in the task. We use the `externalId` attribute to keep track of which team they belong to.
 
 `var teammatez = JSON.parse(teammates);`
 
