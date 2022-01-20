@@ -38,7 +38,9 @@ Once we have made these decisions, we need to communicate them to the other scri
 `completedTaskAttributesToAdd = JSON.stringify(attributesToAddz);`
 
 ## The Task itself
-In this section, we will talk about the script(s) and HTML files that the subjects would interact with. The two most important ones are the taskWork.html (https://github.com/CCI-MIT/POGS/blob/master/src/main/resources/plugins/ticTacToePlugin/taskWork.html) and the taskWork.js (https://github.com/CCI-MIT/POGS/blob/master/src/main/resources/plugins/ticTacToePlugin/taskWork.js).
+In this section, we will talk about the script(s) and HTML files that the subjects would interact with. The two most important ones are: 
+1. taskWork.html - https://github.com/CCI-MIT/POGS/blob/master/src/main/resources/plugins/ticTacToePlugin/taskWork.html and 
+2. taskWork.js - https://github.com/CCI-MIT/POGS/blob/master/src/main/resources/plugins/ticTacToePlugin/taskWork.js
 
 ### The HTML file
 For the Tic Tac Toe plugin, we mainly have two <div> tags - one to display the status of the game and the second containing the actual grid. Reading th
