@@ -49,7 +49,7 @@ This file can be divided into 2 top-level <div> tags -
 
 
 ### The Javascript file
-**Boilerplate Code**
+**Boilerplate Code** <br/>
 Programming the task work for a POGS plugin usually begins with some boilerplate code such as the following. Here we create a plugin with the name `ticTacToePlugin` and register a call back function. In this example, this function creates an object of TicTacToeGame (see below for a description of this class) and calls its setupGrid method. The `this` operator in this call back function allows us to access completed task attributes that we had previously created. Depending upon the type of these attributes we call the suitable methods. For our example, all of these happen to be string attributes so, we use the `getCompletedTaskStringAttribute(...)` method to obtain the `teamX`, `teamO` and `shouldXStart` completed task attributes that we had created earlier (see "Setting up the Task"). 
 Lastly, we ensure that whenever one of the clients broadcasts a task attribute, it is received by all the other clients and `broadcastReceived(...)` method on those clients is invoked. We describe this in greater detail in the following section.
 
@@ -68,10 +68,13 @@ Lastly, we ensure that whenever one of the clients broadcasts a task attribute, 
 
 `});`
 
-**TicTacToeGame Class**
+**TicTacToeGame Class** <br/>
 This class contains the logic that executes at the clients of all the subjects participating in the task. For better readability, we have broken the functionality into several helper methods. We go over the important methods in this section - the code in the methods that we don't describe here is easy to read and fairly self-explanatory.
 
-1. `setupGrid(gridSize, teamX, teamO, shouldTeamXStart)`
+1. `setupGrid(gridSize, teamX, teamO, shouldTeamXStart)` <br/>
+This is the starting point for the program and the only method that is invoked by the boilerplate code described in the previous section. In this method we begin by (1) clearing the grid, (2) discovering who the members of teams X and O are, (3) discovering which team that this subject belongs to, (4) registering the `handleOnClick` method to be invoked when one of the HTML elements with the `tic-tac-toe-cell` class are clicked, (5) ensure the right portions of the 'heading' tag in the `taskWork.html` are visible.
+2. `handleOnClick(event)` <br/>
+
 
 ## Postprocessing the Task
 
