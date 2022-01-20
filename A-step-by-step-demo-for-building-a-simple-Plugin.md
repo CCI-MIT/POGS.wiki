@@ -21,7 +21,7 @@ In the following lines, we randomly assign the players to 2 teams and perform a 
 
 `var shouldXStart = parseInt(Math.random() * 2) === 0 ;`
 
-Once we have made these decisions, we need to communicate them to the other scripts. In order to do this, we create an array of key-value pairs (attributesToAddz) and instantiate the completedTaskAttributesToAdd variable. POGS ensures that the contents of the completedTaskAttributesToAdd variable are accessible across the Plugin scripts and in this way permits inter-script communication.
+Once we have made these decisions, we need to communicate them to the other scripts. In order to do this, we create an array of key-value pairs - `attributesToAddz` and instantiate the `completedTaskAttributesToAdd` variable. The POGS framework ensures that the contents of the `completedTaskAttributesToAdd` variable are accessible across the Plugin scripts and in this way permits inter-script communication.
 
 `attributesToAddz = [];`
 
