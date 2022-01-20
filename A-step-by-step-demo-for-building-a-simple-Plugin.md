@@ -49,7 +49,9 @@ This file can be divided into 2 top-level <div> tags -
 
 
 ### The Javascript file
+**Boilerplate Code**
 Programming the task work for a POGS plugin usually begins with some boilerplate code such as the following. Here we create a plugin with the name `ticTacToePlugin` and register a call back function. In this example, this function creates an object of TicTacToeGame (see below for a description of this class) and calls its setupGrid method. The `this` operator in this call back function allows us to access completed task attributes that we had previously created. Depending upon the type of these attributes we call the suitable methods. For our example, all of these happen to be string attributes so, we use the `getCompletedTaskStringAttribute(...)` method to obtain the `teamX`, `teamO` and `shouldXStart` completed task attributes that we had created earlier (see "Setting up the Task"). 
+Lastly, we ensure that whenever one of the clients broadcasts a task attribute, it is received by all the other clients and `broadcastReceived(...)` method on those clients is invoked. We describe this in greater detail in the following section.
 
 `var ticTacToePlugin = pogs.createPlugin('ticTacToePlugin',function(){`
 
@@ -66,7 +68,10 @@ Programming the task work for a POGS plugin usually begins with some boilerplate
 
 `});`
 
+**TicTacToeGame Class**
+This class contains the logic that executes at the clients of all the subjects participating in the task. For better readability, we have broken the functionality into several helper methods. We go over the important methods in this section - the code in the methods that we don't describe here is easy to read and fairly self-explanatory.
 
+1. `setupGrid(gridSize, teamX, teamO, shouldTeamXStart)`
 
 ## Postprocessing the Task
 
