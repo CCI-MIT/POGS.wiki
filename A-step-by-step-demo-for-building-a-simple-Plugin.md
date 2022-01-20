@@ -72,9 +72,10 @@ Lastly, we ensure that whenever one of the clients broadcasts a task attribute, 
 This class contains the logic that executes at the clients of all the subjects participating in the task. For better readability, we have broken the functionality into several helper methods. We go over the important methods in this section - the code in the methods that we don't describe here is easy to read and fairly self-explanatory.
 
 1. `setupGrid(gridSize, teamX, teamO, shouldTeamXStart)` <br/>
-This is the starting point for the program and the only method that is invoked by the boilerplate code described in the previous section. In this method we begin by (1) clearing the grid, (2) discovering who the members of teams X and O are, (3) discovering which team that this subject belongs to, (4) registering the `handleOnClick` method to be invoked when one of the HTML elements with the `tic-tac-toe-cell` class are clicked, (5) ensure the right portions of the 'heading' tag in the `taskWork.html` are visible.
+This is the starting point for the program and the only method that is invoked by the boilerplate code described in the previous section. In this method we begin by (1) clearing the grid, (2) discovering who the members of teams X and O are, (3) discovering whose turn it is - we store this information in the **currentTeamsClass** attribute and in later methods this would be used to determine whether a click is 'legal' or not, (4) registering the `handleOnClick` method to be invoked when one of the HTML elements with the `tic-tac-toe-cell` class are clicked, (5) ensure the right portions of the 'heading' tag in the `taskWork.html` are visible.
 2. `handleOnClick(event)` <br/>
-
+In the `setupGrid(...)` method we register this method to be invoked whenever a subject clicks on a `tic-tac-toe-cell`. We begin by parsing the index of the cell. As a next step we check whether it is the turn for this subject's team or not - `this.currentTeamsClass != this.myTeam`. Finally, we check whether the cell in concern is already filled or not. If it isn't the subject's team's turn or if the cell is already filled, we abort the execution of this event and return. If the execution is not aborted we save this event as a completed task attribute and as a consequence, broadcast it to all the other clients. This broadcast will be processed by the `broadcastReceived(...)` method.
+3. 
 
 ## Postprocessing the Task
 
