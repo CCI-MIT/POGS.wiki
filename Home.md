@@ -10,6 +10,7 @@ We recommend reading this documentation in the following order:
 * [POGS Architecture](https://github.com/CCI-MIT/POGS/wiki/POGS-Architecture)
 * [Development Environment Setup](https://github.com/CCI-MIT/POGS/wiki/Development-Environment-Setup)
 * [Video chat environment setup](https://github.com/CCI-MIT/POGS/wiki/Videochat-environment-setup)
+* [Colored Wackamole replay tutorial](https://github.com/CCI-MIT/POGS/wiki/Colored-wackamole)
 
 If you want to only install POGS without configuring your development environment, you can follow the quick start guide in `README.md`.
 
